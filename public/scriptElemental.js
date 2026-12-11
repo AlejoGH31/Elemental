@@ -37,7 +37,7 @@ const ENV = "dev" // separa entornos dev y prod para hacer pruebas locales y des
 
 // detecta automaticamente el entorno y asigna la URL del backend según corresponda
 let API_URL = window.location.hostname === "localhost"
-    ? "http://192.168.1.17:8080"
+    ? "https://192.168.1.17:8080"
     : "https://elemental-754y.onrender.com"
 
 // variables globales
@@ -249,7 +249,7 @@ setInterval(() => {
 
     const ahora = Date.now()
 
-    if (ahora - ultimoMovimiento > 10000) {
+    if (ahora - ultimoMovimiento > 100000) {
         console.log("Inactivo 10s → desconectar")
 
         desconectarJugador()
