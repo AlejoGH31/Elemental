@@ -1,17 +1,29 @@
+// Servidor y dependencias/librerias
 const express = require("express")
 const cors = require("cors")
-
+const http = require("http")
+const { Server } = require("socket.io")
 const app = express()
+const server = http.createServer(app)
 
 app.use(express.static("public"))
 app.use(cors())
 app.use(express.json())
 
-const jugadores = []
+const io = new Server(server, {
+    cors: {
+        origin: "*"
+    }
+})
 
+//variable globlal que almacena a todos los jugadores
+let jugadores = []
+
+// clase con toda la informacion de cada jugador
 class Jugador {
     constructor(id) {
         this.id = id
+        this.ultimoLatido = Date.now() // 🔥 NUEVO
     }
 
     asignarMascota(mascota) {
@@ -28,12 +40,14 @@ class Jugador {
     }
 }
 
+// la mascota de cada jugador
 class Mascota {
     constructor(nombre) {
         this.nombre = nombre
     }
 }
 
+// asigna un id aleatorio entre 0 y 1 para cada jugador
 app.get("/unirse", (req, res) => {
     const id = `${Math.random()}`
 
@@ -41,15 +55,13 @@ app.get("/unirse", (req, res) => {
 
     jugadores.push(jugador)
 
-    res.setHeader("Access-Control-Allow-Origin", "*")
-
     res.send(id)
 })
 
-
+// manda toda la informacion del jugador al frontend
 app.post("/elemental/:jugadorId", (req, res) => {
     const jugadorId = req.params.jugadorId || ""
-    const nombre = req.body.elemental || ""
+    const nombre = req.body.mascota || ""
     const mascota = new Mascota(nombre)
 
     const jugadorIndex = jugadores.findIndex((jugador) => jugadorId === jugador.id)
@@ -63,47 +75,79 @@ app.post("/elemental/:jugadorId", (req, res) => {
     res.end()
 })
 
-app.post("/elemental/:jugadorId/posicion", (req, res) => {
-    const jugadorId = req.params.jugadorId || ""
-    const x = req.body.x || 0
-    const y = req.body.y || 0
-
-    const jugadorIndex = jugadores.findIndex((jugador) => jugadorId === jugador.id)
+io.on("connection", (socket) => {
+    console.log("Jugador conectado:", socket.id)
     
-    if (jugadorIndex >= 0) {
-        jugadores[jugadorIndex].actualizarPosicion(x, y)
-    }
+    // 🔥 MOVIMIENTO
+    socket.on("mover", (data) => {
 
-    const enemigos = jugadores.filter((jugador) => jugadorId !== jugador.id)
+        const jugador = jugadores.find(j => j.id === data.jugadorId)
 
-    res.send({
-        enemigos
+        if (jugador) {
+            jugador.x = data.x
+            jugador.y = data.y
+        }
+
+    })
+
+    // 🔥 ATAQUES
+    socket.on("ataque", (data) => {
+
+        const jugador = jugadores.find(j => j.id === data.jugadorId)
+
+        if (jugador) {
+            jugador.ataques = data.ataque
+        }
+
+        socket.broadcast.emit("ataqueEnemigo", data)
+
+    })
+
+    // 🔥 DESCONEXIÓN REAL
+    socket.on("disconnect", () => {
+
+        console.log("Jugador desconectado:", socket.id)
+
+        // eliminar jugador usando su id lógico
+        jugadores = jugadores.filter(j => j.socketId !== socket.id)
+    })
+
+    socket.on("heartbeat", (data) => {
+        const jugador = jugadores.find(j => j.id === data.jugadorId)
+
+        if (jugador) {
+        jugador.ultimoLatido = Date.now()
+        }
+    })
+
+    socket.on("registrar", (jugadorId) => {
+        const jugador = jugadores.find(j => j.id === jugadorId)
+
+        if (jugador) {
+            jugador.socketId = socket.id
+        }
     })
 })
 
-app.post("/elemental/:jugadorId/ataques", (req, res) => {
-    const jugadorId = req.params.jugadorId || ""
-    const ataques = req.body.ataques || []
+setInterval(() => {
+    io.emit("estado", jugadores)
+}, 50)
 
-    const jugadorIndex = jugadores.findIndex((jugador) => jugadorId === jugador.id)
-    
-    if (jugadorIndex >= 0) {
-        jugadores[jugadorIndex].asignarAtaques(ataques)
-    }
+setInterval(() => {
+    const ahora = Date.now()
 
-    res.end()
-})
-
-app.get("/elemental/:jugadorId/ataques", (req, res) => {
-    const jugadorId = req.params.jugadorId || ""
-    const jugador = jugadores.find((jugador) => jugador.id === jugadorId)
-    res.send({
-        ataques: jugador.ataques || []
+    jugadores = jugadores.filter(jugador => {
+        if (ahora - jugador.ultimoLatido > 5000) {
+            console.log("Jugador eliminado por inactividad:", jugador.id)
+            return false
+        }
+        return true
     })
-})
+}, 2000)
 
+// puerto del servidor en local
 const PORT = process.env.PORT || 8080
 
-app.listen(PORT, "0.0.0.0", () => {
+server.listen(PORT, "0.0.0.0", () => {
     console.log("Servidor funcionando")
 })
