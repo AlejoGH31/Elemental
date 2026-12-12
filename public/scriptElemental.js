@@ -32,13 +32,7 @@ const btnDerecha = document.getElementById("b-derecha")
 const btnCreditos = document.getElementById("boton-creditos")
 const pantallaCreditos = document.getElementById("pantalla-creditos")
 const regresarCreditos = document.getElementById("regresar-creditos")
-
-const ENV = "dev" // separa entornos dev y prod para hacer pruebas locales y despliegue en render.com
-
-// detecta automaticamente el entorno y asigna la URL del backend según corresponda
-let API_URL = window.location.hostname === "localhost"
-    ? "http://192.168.1.17:8080"
-    : "https://elemental-754y.onrender.com"
+const GAME_URL = "https://elemental-754y.onrender.com"
 
 // variables globales
 let jugadorId // id de cada jugador
@@ -74,11 +68,11 @@ let opcionDeAtaques
 let enMapa = false // controla si el jugador esta en el mapa para el sistema de desconexión por inactividad
 let ultimoMovimiento = Date.now() // el ultimo movimiento del jugador es ahora
 
-const socket = io(API_URL);
+const socket = io(GAME_URL);
 
 socket.on("connect", () => {
     jugadorId = socket.id
-    console.log("🟢 Conectado al servidor con socket.io:", socket.id)
+    console.log("Jugador:", socket.id, "conectado con Socket🟢")
 })
 
 socket.on("estado", (jugadores) => {
@@ -190,7 +184,7 @@ personajes.push(aquanut, drakon, selvatron)
 
 // inicia toda la logica basica del juego
 function iniciarJuego() {
-    enMapa = false
+    if (!enMapa) return
 
     personajes.forEach((personaje) => {
         opcionDePersonajes = `
@@ -249,7 +243,7 @@ setInterval(() => {
 
     const ahora = Date.now()
 
-    if (ahora - ultimoMovimiento > 10000) {
+    if (ahora - ultimoMovimiento > 60000) {
         console.log("Inactivo 10s → desconectar")
 
         desconectarJugador()
@@ -426,7 +420,7 @@ function obtenerAtaques() {
     if (data.jugadorId !== jugadorId) {
         ataqueEnemigo = data.ataque
 
-        if (ataqueEnemigo.length === 5) {
+        if (ataqueEnemigo.length === 5 && ataqueDinamicoJugador.length === 5) {
             combate()
         }
     }
@@ -688,7 +682,7 @@ function colisiones(enemigo) {
 
     detenerMovimiento()
     clearInterval(intervalo)
-    enMapa = false 
+    if (!enMapa) return
     seleccionarMascotaEnemigo(enemigo)
     console.log("Hubo colision");
 
