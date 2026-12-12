@@ -184,7 +184,7 @@ personajes.push(aquanut, drakon, selvatron)
 
 // inicia toda la logica basica del juego
 function iniciarJuego() {
-    if (!enMapa) return
+    enMapa = false
 
     personajes.forEach((personaje) => {
         opcionDePersonajes = `
@@ -253,7 +253,7 @@ setInterval(() => {
 
 // cada 2 segundos le manda actividad al servidor, si lleva 2 segundos sin actividad DENTRO del mapa, tambien desconecta al jugador ya que beforeunload puede fallar
 setInterval(() => {
-    if (!jugadorId || !enMapa) return
+    if (!enMapa) return
 
     socket.emit("heartbeat")
 
@@ -682,7 +682,7 @@ function colisiones(enemigo) {
 
     detenerMovimiento()
     clearInterval(intervalo)
-    if (!enMapa) return
+    enMapa = false    
     seleccionarMascotaEnemigo(enemigo)
     console.log("Hubo colision");
 
