@@ -37,7 +37,7 @@ const ENV = "dev" // separa entornos dev y prod para hacer pruebas locales y des
 
 // detecta automaticamente el entorno y asigna la URL del backend según corresponda
 let API_URL = window.location.hostname === "localhost"
-    ? "https://192.168.1.17:8080"
+    ? "http://192.168.1.17:8080"
     : "https://elemental-754y.onrender.com"
 
 // variables globales
@@ -77,6 +77,7 @@ let ultimoMovimiento = Date.now() // el ultimo movimiento del jugador es ahora
 const socket = io(API_URL);
 
 socket.on("connect", () => {
+    jugadorId = socket.id
     console.log("🟢 Conectado al servidor con socket.io:", socket.id)
 })
 
@@ -189,7 +190,6 @@ personajes.push(aquanut, drakon, selvatron)
 
 // inicia toda la logica basica del juego
 function iniciarJuego() {
-    unirseJuego()
     enMapa = false
 
     personajes.forEach((personaje) => {
@@ -249,7 +249,7 @@ setInterval(() => {
 
     const ahora = Date.now()
 
-    if (ahora - ultimoMovimiento > 100000) {
+    if (ahora - ultimoMovimiento > 10000) {
         console.log("Inactivo 10s → desconectar")
 
         desconectarJugador()
@@ -261,9 +261,7 @@ setInterval(() => {
 setInterval(() => {
     if (!jugadorId || !enMapa) return
 
-    socket.emit("heartbeat", {
-        jugadorId: jugadorId
-    })
+    socket.emit("heartbeat")
 
 }, 1000)
 
@@ -295,21 +293,6 @@ function quitarCreditos() {
 }
 
 regresarCreditos.addEventListener("click", quitarCreditos)
-
-// asigna un id aleatorio entre 0 y 1 a cada persona que entra al juego
-function unirseJuego() {
-    fetch(`${API_URL}/unirse`)
-    .then(function (res) {
-        if (res.ok) {
-            res.text()
-                .then(function (respuesta) {
-                    jugadorId = respuesta
-                    console.log(respuesta)
-                    socket.emit("registrar", jugadorId)
-                })
-        }
-    })
-}
 
 // oculta la seccion de elegir mascota y muestra el mapa del juego
 function empezarJuego() {
@@ -350,14 +333,8 @@ function seleccionarMascota() {
 
 // le comunica al servidor que mascota eligio el jugador para mostrarlo a los demas jugadores
 function mascotaSeleccionada(guardarMascota) {
-    fetch(`${API_URL}/elemental/${jugadorId}`, {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-            mascota: guardarMascota
-        })
+    socket.emit("seleccionarMascota", {
+        mascota: guardarMascota
     })
 }
 

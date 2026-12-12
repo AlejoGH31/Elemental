@@ -47,41 +47,31 @@ class Mascota {
     }
 }
 
-// asigna un id aleatorio entre 0 y 1 para cada jugador
-app.get("/unirse", (req, res) => {
-    const id = `${Math.random()}`
-
-    const jugador = new Jugador(id)
-
-    jugadores.push(jugador)
-
-    res.send(id)
-})
-
-// manda toda la informacion del jugador al frontend
-app.post("/elemental/:jugadorId", (req, res) => {
-    const jugadorId = req.params.jugadorId || ""
-    const nombre = req.body.mascota || ""
-    const mascota = new Mascota(nombre)
-
-    const jugadorIndex = jugadores.findIndex((jugador) => jugadorId === jugador.id)
-    
-    if (jugadorIndex >= 0) {
-        jugadores[jugadorIndex].asignarMascota(mascota)
-    }
-
-    console.log(jugadores)
-    console.log(jugadorId)
-    res.end()
-})
-
 io.on("connection", (socket) => {
     console.log("Jugador conectado:", socket.id)
-    
+
+    const jugador = new Jugador(socket.id)
+    jugadores.push(jugador)
+
+    // 🔥 SELECCIONAR MASCOTA
+    socket.on("seleccionarMascota", (data) => {
+        const nombre = data.mascota || ""
+        const mascota = new Mascota(nombre)
+
+        const jugadorIndex = jugadores.findIndex((jugador) => socket.id === jugador.id)
+
+        if (jugadorIndex >= 0) {
+            jugadores[jugadorIndex].asignarMascota(mascota)
+        }
+
+        console.log(jugadores)
+        console.log(socket.id)
+    })
+
     // 🔥 MOVIMIENTO
     socket.on("mover", (data) => {
 
-        const jugador = jugadores.find(j => j.id === data.jugadorId)
+        const jugador = jugadores.find(j => j.id === socket.id)
 
         if (jugador) {
             jugador.x = data.x
@@ -93,13 +83,16 @@ io.on("connection", (socket) => {
     // 🔥 ATAQUES
     socket.on("ataque", (data) => {
 
-        const jugador = jugadores.find(j => j.id === data.jugadorId)
+        const jugador = jugadores.find(j => j.id === socket.id)
 
         if (jugador) {
             jugador.ataques = data.ataque
         }
 
-        socket.broadcast.emit("ataqueEnemigo", data)
+        socket.broadcast.emit("ataqueEnemigo", {
+            jugadorId: socket.id,
+            ataque: data.ataque
+        })
 
     })
 
@@ -108,23 +101,15 @@ io.on("connection", (socket) => {
 
         console.log("Jugador desconectado:", socket.id)
 
-        // eliminar jugador usando su id lógico
-        jugadores = jugadores.filter(j => j.socketId !== socket.id)
+        // eliminar jugador usando su socket.id
+        jugadores = jugadores.filter(j => j.id !== socket.id)
     })
 
-    socket.on("heartbeat", (data) => {
-        const jugador = jugadores.find(j => j.id === data.jugadorId)
+    socket.on("heartbeat", () => {
+        const jugador = jugadores.find(j => j.id === socket.id)
 
         if (jugador) {
-        jugador.ultimoLatido = Date.now()
-        }
-    })
-
-    socket.on("registrar", (jugadorId) => {
-        const jugador = jugadores.find(j => j.id === jugadorId)
-
-        if (jugador) {
-            jugador.socketId = socket.id
+            jugador.ultimoLatido = Date.now()
         }
     })
 })
