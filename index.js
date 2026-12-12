@@ -122,7 +122,7 @@ setInterval(() => {
     const ahora = Date.now()
 
     jugadores = jugadores.filter(jugador => {
-        if (ahora - jugador.ultimoLatido > 5000) {
+        if (ahora - jugador.ultimoLatido > 60000) {
             console.log("Jugador eliminado por inactividad:", jugador.id)
             return false
         }
