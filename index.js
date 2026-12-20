@@ -89,11 +89,10 @@ io.on("connection", (socket) => {
             jugador.ataques = data.ataque
         }
 
-        socket.broadcast.emit("ataqueEnemigo", {
+        io.to(data.enemigoId).emit("ataqueEnemigo", {
             jugadorId: socket.id,
             ataque: data.ataque
         })
-
     })
 
     // 🔥 DESCONEXIÓN REAL

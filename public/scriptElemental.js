@@ -185,6 +185,7 @@ personajes.push(aquanut, drakon, selvatron)
 // inicia toda la logica basica del juego
 function iniciarJuego() {
     enMapa = false
+    obtenerAtaques()
 
     personajes.forEach((personaje) => {
         opcionDePersonajes = `
@@ -253,10 +254,9 @@ setInterval(() => {
 
 // cada 2 segundos le manda actividad al servidor, si lleva 2 segundos sin actividad DENTRO del mapa, tambien desconecta al jugador ya que beforeunload puede fallar
 setInterval(() => {
-    if (!enMapa) return
+    if (!jugadorId) return
 
     socket.emit("heartbeat")
-
 }, 1000)
 
 // evalua si el jugador esta en dispositivo movil, si es asi muestra las flechas de movimiento, de lo contrario las oculta porque en pc se usan las teclas fisicas para moverse
@@ -409,16 +409,20 @@ function seleccionarMascotaEnemigo(enemigo) {
 // envia los ataques de ambos jugadores al servidor y cada 50ms obtiene los ataques del enemigo
 function enviarAtaques() {
     socket.emit("ataque", {
-        jugadorId: jugadorId,
+        enemigoId: enemigoId,
         ataque: ataqueDinamicoJugador
     })
+
+    if (ataqueEnemigo.length === 5 && ataqueDinamicoJugador.length === 5) {
+        combate()
+    }
 }
 
 //obtiene los ataques de ambos jugadores, y si ambos seleccionaron 5 ataque se muestra el resultdado del combate
 function obtenerAtaques() {
     socket.on("ataqueEnemigo", (data) => {
-    if (data.jugadorId !== jugadorId) {
-        ataqueEnemigo = data.ataque
+    if (data.jugadorId === enemigoId) {
+        ataqueEnemigo = data.ataque 
 
         if (ataqueEnemigo.length === 5 && ataqueDinamicoJugador.length === 5) {
             combate()
