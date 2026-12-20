@@ -292,6 +292,21 @@ input:checked + label {
     font-family: monospace;
 }
 
+.regresar-icono {
+    display: flex;
+    width: 50px;
+    height: 50px;
+    position: absolute;
+    top: 40px;
+    right: 50px;
+    background: none;
+    border: none;
+}
+
+.regresar-icono img {
+    width: 50px;
+    height: 50px;
+}
 @media (max-width: 500px) {
     .tarjetas, .tarjetas-ataque {
         flex-direction: column;
@@ -300,10 +315,33 @@ input:checked + label {
     .tarjeta-de-elemental {
         width: 120px;
         height: 120px;
+        height: 120px;
     }
 
     .tarjeta-de-elemental img{
         height: 75px;
         width: 107px;
+    }
+
+    .regresar-icono {
+        display: flex;
+        width: 20px;
+        height: 20px;
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: none;
+        border: none;
+    }
+
+    .regresar-icono img {
+        display: flex;
+        width: 30px;
+        height: 30px;
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: none;
+        border: none;
     }
 }

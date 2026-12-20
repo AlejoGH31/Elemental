@@ -32,7 +32,7 @@ const btnDerecha = document.getElementById("b-derecha")
 const btnCreditos = document.getElementById("boton-creditos")
 const pantallaCreditos = document.getElementById("pantalla-creditos")
 const regresarCreditos = document.getElementById("regresar-creditos")
-const GAME_URL = "https://elemental-754y.onrender.com"
+const regresarMascota = document.getElementById("regresar-mascota")
 
 // variables globales
 let jugadorId // id de cada jugador
@@ -68,7 +68,7 @@ let opcionDeAtaques
 let enMapa = false // controla si el jugador esta en el mapa para el sistema de desconexión por inactividad
 let ultimoMovimiento = Date.now() // el ultimo movimiento del jugador es ahora
 
-const socket = io(GAME_URL);
+const socket = io();
 
 socket.on("connect", () => {
     jugadorId = socket.id
@@ -202,6 +202,7 @@ function iniciarJuego() {
     mascota1 = document.getElementById("Aquanut")
     mascota2 = document.getElementById("Drakon")
     mascota3 = document.getElementById("Selvatron")
+
     if (mascota1 && mascota2 && mascota3) {
         console.log("Mascotas encontradas en el DOM")
     } else {
@@ -214,25 +215,35 @@ function iniciarJuego() {
     sectionReiniciar.style.display = "none"
     pantallaCreditos.style.display = "none"
     sectionCanvasJuego.style.display = "none"
+    regresarMascota.style.display = "none"
 
     botonJugar.addEventListener("click", empezarJuego)
     quitarJuego.addEventListener("click", cerrarJuego)
     btnCreditos.addEventListener("click", mostrarCreditos)
-    botonMascota.addEventListener("click", seleccionarMascota)
 
     botonReiniciar.addEventListener("click", reiniciarJuego)
 }
 
 //funcion que cancela todas las funciones y el pintado de un personaje que ya no esta en el juego
 function desconectarJugador() {
+    socket.disconnect()
     enMapa = false
+    jugadorId = null
+    personajesEnemigos = []
+    ataqueDinamicoJugador = []
+    ataqueEnemigo = []
+
+    mascota1.checked = false
+    mascota2.checked = false
+    mascota3.checked = false
+
     console.log("Jugador desconectado completamente")
-    
+
     lienzo.clearRect(0, 0, mapaJuego.width, mapaJuego.height)
     clearInterval(intervalo)
     window.removeEventListener("keydown", teclas)
     window.removeEventListener("keyup", detenerMovimiento)
-    
+
     sectionCanvasJuego.style.display = "none"
     sectionMenuPrincipal.style.display = "flex"
     alert("Desconectado por inactividad")
@@ -248,7 +259,6 @@ setInterval(() => {
         console.log("Inactivo 10s → desconectar")
 
         desconectarJugador()
-        socket.disconnect()
     }
 }, 1000)
 
@@ -279,6 +289,10 @@ function mostrarCreditos() {
     enMapa = false 
 }
 
+function regresarMascotaVentana() {
+    sectionMascota.style.display = "none"
+    sectionMenuPrincipal.style.display = "flex"
+}
 // funcion para quitar los creditos
 function quitarCreditos() {
     pantallaCreditos.style.display = "none"
@@ -290,11 +304,26 @@ regresarCreditos.addEventListener("click", quitarCreditos)
 
 // oculta la seccion de elegir mascota y muestra el mapa del juego
 function empezarJuego() {
+    botonMascota.disabled = true
+    if (!socket.connected) {
+        socket.connect()
+    }
     sectionMenuPrincipal.style.display = "none"
     sectionMascota.style.display = "flex"
     pantallaCreditos.style.display = "none"
+    regresarMascota.style.display = "flex"
     enMapa = false
+
+    sectionMascota.addEventListener("change", () => {
+        if (mascota1.checked || mascota2.checked || mascota3.checked) {
+            console.log("Mascota seleccionada, boton habilitado")
+            botonMascota.disabled = false
+            botonMascota.addEventListener("click", seleccionarMascota)
+        }
+    })
 }
+
+regresarMascota.addEventListener("click", regresarMascotaVentana)
 
 // cierra el juego completo
 function cerrarJuego() {
@@ -312,9 +341,6 @@ function seleccionarMascota() {
     } else if (mascota3.checked) {
         spanMascotaJugador.innerHTML = mascota3.id
         guardarMascota = mascota3.id
-    } else {
-        alert("Selecciona una mascota, porfavor")
-        return
     }
 
     mascotaSeleccionada(guardarMascota)
@@ -355,6 +381,8 @@ function extraerAtaques(guardarMascota) {
 
 // muestra los ataques dinamicos
 function mostrarAtaques(ataquesDPP) {
+    contenedorAtaques.innerHTML = ""
+
     ataquesDPP.forEach((ataque) => {
         opcionDeAtaques = `
         <button id=${ataque.id} class="boton-ataque BAtaque">${ataque.nombre}</button>
