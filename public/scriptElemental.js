@@ -138,7 +138,7 @@ class Personaje {
             this.alto,
         )
     }
-}tierra
+}
 
 // guarda la creacion de personajes en una variable
 let aquanut = new Personaje("Aquanut", "./assets/aquanut-juego.png", 3, "./assets/aquanut-cara.png") 
