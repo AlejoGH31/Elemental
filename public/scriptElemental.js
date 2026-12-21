@@ -85,8 +85,8 @@ socket.on("estado", (jugadores) => {
                 mascotaEnemiga = new Personaje("Aquanut", "./assets/aquanut-juego.png", 3, "./assets/aquanut-cara.png", jugador.id)
             } else if (jugador.mascota.nombre === "Drakon") {
                 mascotaEnemiga = new Personaje("Drakon", "./assets/drakon-personaje.png", 3, "./assets/drakon-cara.png", jugador.id)
-            } else if (jugador.mascota.nombre === "Selvatron") {
-                mascotaEnemiga = new Personaje("Selvatron", "./assets/Selvatron-personaje.png", 3, "./assets/selvatron-cara.png", jugador.id)
+            } else if (jugador.mascota.nombre === "Arbusto") {
+                mascotaEnemiga = new Personaje("Arbusto", "./assets/arbusto-personaje.png", 3, "./assets/arbusto-personaje.png", jugador.id)
             }
 
             if (mascotaEnemiga) {
@@ -138,14 +138,14 @@ class Personaje {
             this.alto,
         )
     }
-}
+}tierra
 
 // guarda la creacion de personajes en una variable
 let aquanut = new Personaje("Aquanut", "./assets/aquanut-juego.png", 3, "./assets/aquanut-cara.png") 
 
 let drakon = new Personaje("Drakon", "./assets/drakon-personaje.png", 3, "./assets/drakon-cara.png")
 
-let selvatron = new Personaje("Selvatron", "./assets/Selvatron-personaje.png", 3, "./assets/selvatron-cara.png")
+let arbusto = new Personaje("Arbusto", "./assets/arbusto-personaje.png", 3, "./assets/arbusto-personaje.png")
 
 // conjunto de ataques de cada personaje
 const aquanut_ataques = [
@@ -164,10 +164,10 @@ const drakon_ataques = [
     {nombre: "🌱", id: "boton-tierra"},
 ]
 
-const selvatron_ataques = [
-    {nombre: "🌱", id: "boton-tierra"},
-    {nombre: "🌱", id: "boton-tierra"},
-    {nombre: "🌱", id: "boton-tierra"},
+const arbusto_ataques = [
+    {nombre: "🍃", id: "boton-arbusto"},
+    {nombre: "🍃", id: "boton-arbusto"},
+    {nombre: "🍃", id: "boton-arbusto"},
     {nombre: "🔥", id: "boton-fuego"},
     {nombre: "💧", id: "boton-agua"},
 ]
@@ -177,10 +177,10 @@ aquanut.ataques.push(...aquanut_ataques)
 
 drakon.ataques.push(...drakon_ataques)
 
-selvatron.ataques.push(...selvatron_ataques)
+arbusto.ataques.push(...arbusto_ataques)
 
 // lista que guarda todos los personajes
-personajes.push(aquanut, drakon, selvatron)
+personajes.push(aquanut, drakon, arbusto)
 
 // inicia toda la logica basica del juego
 function iniciarJuego() {
@@ -201,7 +201,7 @@ function iniciarJuego() {
 
     mascota1 = document.getElementById("Aquanut")
     mascota2 = document.getElementById("Drakon")
-    mascota3 = document.getElementById("Selvatron")
+    mascota3 = document.getElementById("Arbusto")
 
     if (mascota1 && mascota2 && mascota3) {
         console.log("Mascotas encontradas en el DOM")
@@ -392,7 +392,7 @@ function mostrarAtaques(ataquesDPP) {
 
     botonFuego = document.getElementById("boton-fuego")
     botonAgua= document.getElementById("boton-agua")
-    botonTierra = document.getElementById("boton-tierra")
+    botonArbusto = document.getElementById("boton-arbusto")
     botones = document.querySelectorAll(".BAtaque")
 }
 
@@ -404,19 +404,19 @@ function secuenciaAtaque() {
                 ataqueDinamicoJugador.push("FUEGO")
                 indexAtaqueJugador = ("FUEGO🔥")
                 console.log(ataqueDinamicoJugador)
-                boton.style.background = "orange"
+                boton.style.background = "grey"
                 boton.disabled = true
             } else if (e.target.textContent === "💧") {
                 ataqueDinamicoJugador.push("AGUA")
                 indexAtaqueJugador = ("AGUA💧")
                 console.log(ataqueDinamicoJugador)
-                boton.style.background = "orange"
+                boton.style.background = "grey"
                 boton.disabled = true
             } else {
-                ataqueDinamicoJugador.push("TIERRA")
-                indexAtaqueJugador = ("TIERRA🌱")
+                ataqueDinamicoJugador.push("HOJA")
+                indexAtaqueJugador = ("HOJA🍃")
                 console.log(ataqueDinamicoJugador)
-                boton.style.background = "orange"
+                boton.style.background = "grey"
                 boton.disabled = true
             }
 
@@ -478,7 +478,7 @@ function combate() {
         if(ataqueDinamicoJugador[index] === ataqueEnemigo[index]) {
             indexAmbosJugadores(index, index)
             crearMensaje("EMPATE")
-        } else if (ataqueDinamicoJugador[index] === "FUEGO" && ataqueEnemigo[index] == "TIERRA") {
+        } else if (ataqueDinamicoJugador[index] === "FUEGO" && ataqueEnemigo[index] == "HOJA") {
             indexAmbosJugadores(index, index)
             crearMensaje("GANASTE")
             victoriasJugador++
@@ -488,9 +488,9 @@ function combate() {
             crearMensaje("GANASTE")
             victoriasJugador++
             spanVictoriasJugador.innerHTML = victoriasJugador
-        } else if (ataqueDinamicoJugador[index] === "TIERRA" && ataqueEnemigo[index] === "AGUA") {
+        } else if (ataqueDinamicoJugador[index] === "HOJA" && ataqueEnemigo[index] === "AGUA") {
             indexAmbosJugadores(index, index)
-            crearMensaje("GANASTE")
+            crearMensaje("PERDISTE")
             victoriasJugador++
             spanVictoriasJugador.innerHTML = victoriasJugador
         } else {
