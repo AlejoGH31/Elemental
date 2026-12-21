@@ -550,7 +550,7 @@ function reiniciarJuego() {
 function aleatorio(min, max) {
     return Math.floor(Math.random() * (max - min + 1) + min)
 }
-//HOLA
+//HOLAA
 // pinta la mascota y el mapa, la mascota se pinta con la diferencia de que se pintan las coordenadas en tiempo real de la mascota y poder llamar a la funcion "enviarPosicion" con esta informacion
 function pintarMascotaYJuego() {
     miPersonaje.x = miPersonaje.x + miPersonaje.velocidadX
