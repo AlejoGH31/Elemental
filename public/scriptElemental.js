@@ -555,6 +555,9 @@ function aleatorio(min, max) {
 function pintarMascotaYJuego() {
     miPersonaje.x = miPersonaje.x + miPersonaje.velocidadX
     miPersonaje.y = miPersonaje.y + miPersonaje.velocidadY
+
+    miPersonaje.x = Math.max(0, Math.min(miPersonaje.x, mapaJuego.width - miPersonaje.ancho))
+    miPersonaje.y = Math.max(0, Math.min(miPersonaje.y, mapaJuego.height - miPersonaje.alto))
     lienzo.clearRect(0,0, mapaJuego.width, mapaJuego.height)
     lienzo.drawImage(
         fondoBatalla,
