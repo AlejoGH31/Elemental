@@ -1,3 +1,4 @@
+// HOLA
 // referencias del html
 const sectionAtaque = document.getElementById("SeleccionarAtaque")
 const sectionReiniciar = document.getElementById("ReiniciarJuego")
