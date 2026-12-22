@@ -85,7 +85,7 @@ socket.on("jugadorAsignado", (data) => {
 
     const etiquetaId = document.getElementById("jugador-id")
     if (etiquetaId) {
-        etiquetaId.innerText = `Jugador: ${data.jugadorId}`
+        etiquetaId.innerText = `ID: ${data.jugadorId}`
     }
 })
 
