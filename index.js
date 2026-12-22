@@ -10,6 +10,19 @@ app.use(express.static("public"))
 app.use(cors())
 app.use(express.json())
 
+require("dotenv").config()
+const mysql = require("mysql2/promise")
+
+const db = mysql.createPool({
+    uri: process.env.DATABASE_URL,
+    ssl: { rejectUnauthorized: false }
+})
+
+// Prueba rápida al arrancar el servidor
+db.query("SELECT 1")
+    .then(() => console.log("Conectado a MySQL en Aiven"))
+    .catch((err) => console.error("Error conectando a MySQL:", err.message))
+
 const io = new Server(server, {
     cors: {
         origin: "*"
