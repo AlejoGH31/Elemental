@@ -61,10 +61,29 @@ class Mascota {
 }
 
 io.on("connection", (socket) => {
-    console.log("Jugador conectado:", socket.id)
-
     const jugador = new Jugador(socket.id)
     jugadores.push(jugador)
+    
+    socket.on("identificarJugador", async (idGuardado) => {
+    try {
+        if (idGuardado) {
+            const [rows] = await db.query(
+                "SELECT jugador_id FROM Jugadores WHERE jugador_id = ?",
+                [idGuardado]
+            )
+            if (rows.length > 0) {
+                return socket.emit("jugadorAsignado", { jugadorId: rows[0].jugador_id })
+            }
+        }
+
+        // Jugador nuevo: MySQL le asigna el siguiente AUTO_INCREMENT (1, 2, 3...)
+        const [result] = await db.query("INSERT INTO Jugadores () VALUES ()")
+        socket.emit("jugadorAsignado", { jugadorId: result.insertId })
+    } catch (err) {
+        console.error("Error asignando jugador:", err.message)
+    }
+})
+    console.log("Jugador conectado:", socket.id)
 
     // 🔥 SELECCIONAR MASCOTA
     socket.on("seleccionarMascota", (data) => {

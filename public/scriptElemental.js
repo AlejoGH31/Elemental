@@ -36,6 +36,7 @@ const regresarMascota = document.getElementById("regresar-mascota")
 
 // variables globales
 let jugadorId // id de cada jugador
+let jugadorIdGuardado
 let enemigoId // id de cada enemigo
 let personajes = [] // personajes disponibles para jugar
 let personajesEnemigos = [] // todos los personajes enemigos que se van a mostrar en el mapa
@@ -73,6 +74,19 @@ const socket = io();
 socket.on("connect", () => {
     jugadorId = socket.id
     console.log("Jugador:", socket.id, "conectado con Socket🟢")
+
+    const idLocal = localStorage.getItem("elemental_jugador_id")
+    socket.emit("identificarJugador", idLocal)
+})
+
+socket.on("jugadorAsignado", (data) => {
+    jugadorIdGuardado = data.jugadorId
+    localStorage.setItem("elemental_jugador_id", data.jugadorId)
+
+    const etiquetaId = document.getElementById("jugador-id")
+    if (etiquetaId) {
+        etiquetaId.innerText = `Jugador: ${data.jugadorId}`
+    }
 })
 
 socket.on("estado", (jugadores) => {
