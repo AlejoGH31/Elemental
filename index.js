@@ -10,6 +10,19 @@ app.use(express.static("public"))
 app.use(cors())
 app.use(express.json())
 
+require("dotenv").config()
+const mysql = require("mysql2/promise")
+
+const db = mysql.createPool({
+    uri: process.env.DATABASE_URL,
+    ssl: { rejectUnauthorized: false }
+})
+
+// Prueba rápida al arrancar el servidor
+db.query("SELECT 1")
+    .then(() => console.log("Conectado a MySQL en Aiven"))
+    .catch((err) => console.error("Error conectando a MySQL:", err.message))
+
 const io = new Server(server, {
     cors: {
         origin: "*"
@@ -48,10 +61,29 @@ class Mascota {
 }
 
 io.on("connection", (socket) => {
-    console.log("Jugador conectado:", socket.id)
-
     const jugador = new Jugador(socket.id)
     jugadores.push(jugador)
+    
+    socket.on("identificarJugador", async (idGuardado) => {
+    try {
+        if (idGuardado) {
+            const [rows] = await db.query(
+                "SELECT jugador_id FROM Jugadores WHERE jugador_id = ?",
+                [idGuardado]
+            )
+            if (rows.length > 0) {
+                return socket.emit("jugadorAsignado", { jugadorId: rows[0].jugador_id })
+            }
+        }
+
+        // Jugador nuevo: MySQL le asigna el siguiente AUTO_INCREMENT (1, 2, 3...)
+        const [result] = await db.query("INSERT INTO Jugadores () VALUES ()")
+        socket.emit("jugadorAsignado", { jugadorId: result.insertId })
+    } catch (err) {
+        console.error("Error asignando jugador:", err.message)
+    }
+})
+    console.log("Jugador conectado:", socket.id)
 
     // 🔥 SELECCIONAR MASCOTA
     socket.on("seleccionarMascota", (data) => {
