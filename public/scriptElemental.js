@@ -106,10 +106,16 @@ socket.on("estado", (jugadores) => {
             if (mascotaEnemiga) {
                 mascotaEnemiga.x = jugador.x
                 mascotaEnemiga.y = jugador.y
+                mascotaEnemiga.enCombate = jugador.enCombate
                 return mascotaEnemiga
             }
         }
     }).filter(Boolean)
+})
+
+socket.on("rivalDesconectado", () => {
+    alert("Tu rival se salió de la partida")
+    location.reload()
 })
 
 if (anchoDelMapa > anchoMaximoMapa) {
@@ -729,6 +735,11 @@ function colisiones(enemigo) {
         return
     }
 
+    if (enemigo.enCombate) {
+        mostrarAvisoMapa("Ese jugador ya está en combate")
+        return
+    }
+
     detenerMovimiento()
     clearInterval(intervalo)
     enMapa = false    
@@ -736,8 +747,20 @@ function colisiones(enemigo) {
     console.log("Hubo colision");
 
     enemigoId = enemigo.id
+    socket.emit("iniciarCombate", { enemigoId: enemigoId })
     sectionCanvasJuego.style.display = "none"
     sectionAtaque.style.display = "flex"
+}
+
+let timeoutAviso
+function mostrarAvisoMapa(texto) {
+    const aviso = document.getElementById("aviso-mapa")
+    if (!aviso) return
+    aviso.innerText = texto
+    clearTimeout(timeoutAviso)
+    timeoutAviso = setTimeout(() => {
+        aviso.innerText = ""
+    }, 2000)
 }
 
 window.addEventListener("load", iniciarJuego)
