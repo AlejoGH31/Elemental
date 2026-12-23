@@ -151,9 +151,7 @@ io.on("connection", (socket) => {
 
     // Si ambos ya atacaron, se termina el combate y se liberan
     if (jugador && enemigo && jugador.ataques && enemigo.ataques) {
-        jugador.enCombate = false
         jugador.oponenteId = null
-        enemigo.enCombate = false
         enemigo.oponenteId = null
     }
     })
