@@ -158,6 +158,18 @@ io.on("connection", (socket) => {
     }
     })
 
+    socket.on("volverAlMapa", (data) => {
+    const jugador = jugadores.find(j => j.id === socket.id)
+
+    if (jugador) {
+        jugador.x = data.x
+        jugador.y = data.y
+        jugador.enCombate = false
+        jugador.oponenteId = null
+        jugador.ataques = null
+    }
+    })
+
     // 🔥 DESCONEXIÓN REAL
     socket.on("disconnect", () => {
     console.log("Jugador desconectado:", socket.id)

@@ -577,8 +577,40 @@ function mensajeFinal(resultadoFinal) {
 
 // reinicia el juego completo, debido a que reinicia la pagina
 function reiniciarJuego() {
-    enMapa = false 
-    location.reload()
+    // 1. Limpiar los datos de la pelea anterior
+    ataqueDinamicoJugador = []
+    ataqueEnemigo = []
+    enemigoId = null
+    victoriasJugador = 0
+    victoriasEnemigo = 0
+
+    // 2. Limpiar los marcadores y textos en pantalla
+    spanVictoriasJugador.innerHTML = 0
+    spanVictoriasEnemigo.innerHTML = 0
+    ataquesDelJugador.innerHTML = ""
+    ataquesDelEnemigo.innerHTML = ""
+    sectionMensajes.innerHTML = ""
+
+    // 3. Recrear los botones de ataque activos (sin fondo gris)
+    extraerAtaques(guardarMascota)
+
+    // 4. Mover tu mascota a una posición aleatoria nueva
+    miPersonaje.x = aleatorio(0, mapaJuego.width - miPersonaje.ancho)
+    miPersonaje.y = aleatorio(0, mapaJuego.height - miPersonaje.alto)
+
+    // 5. Avisarle al servidor tu nueva posición y que ya estás libre
+    socket.emit("volverAlMapa", {
+        x: miPersonaje.x,
+        y: miPersonaje.y
+    })
+
+    // 6. Volver a mostrar el mapa y reactivar el movimiento
+    sectionAtaque.style.display = "none"
+    sectionReiniciar.style.display = "none"
+    sectionCanvasJuego.style.display = "flex"
+
+    clearInterval(intervalo)
+    iniciarMapa()
 }
 
 // funcion que usa una operacion matematica para generar un numero aleatorio entre un rango definido, se asigna un rango distinto dependiendo de la necesidad
