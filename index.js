@@ -79,7 +79,6 @@ io.on("connection", (socket) => {
     enemigo.enCombate = true
     enemigo.oponenteId = jugador.id
     })
-})
 
     socket.on("identificarJugador", async (idGuardado) => {
     try {
@@ -168,6 +167,15 @@ io.on("connection", (socket) => {
 
     jugadores = jugadores.filter(j => j.id !== socket.id)
     })
+
+    socket.on("heartbeat", () => {
+        const jugador = jugadores.find(j => j.id === socket.id)
+
+        if (jugador) {
+            jugador.ultimoLatido = Date.now()
+        }
+    })
+    }) // ✅
 
 setInterval(() => {
     io.emit("estado", jugadores)
