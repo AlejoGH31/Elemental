@@ -73,11 +73,18 @@ io.on("connection", (socket) => {
     if (!jugador || !enemigo) return
     // Si el enemigo ya pelea con otro distinto a mí, no deja entrar
     if (enemigo.enCombate && enemigo.oponenteId !== socket.id) return
+    if (jugador.enCombate && jugador.oponenteId === enemigo.id) return
 
     jugador.enCombate = true
     jugador.oponenteId = enemigo.id
     enemigo.enCombate = true
     enemigo.oponenteId = jugador.id
+
+    // 👇 NUEVO: le avisa directo al enemigo para meterlo al combate
+    io.to(enemigo.id).emit("combateIniciado", {
+        enemigoId: jugador.id,
+        mascota: jugador.mascota ? jugador.mascota.nombre : ""
+    })
     })
 
     socket.on("identificarJugador", async (idGuardado) => {

@@ -118,6 +118,21 @@ socket.on("rivalDesconectado", () => {
     location.reload()
 })
 
+socket.on("combateIniciado", (data) => {
+    if (!enMapa) return // Si mi navegador ya entró al combate por su cuenta, no hago nada
+
+    detenerMovimiento()
+    clearInterval(intervalo)
+    enMapa = false
+
+    enemigoId = data.enemigoId
+    spanMascotaEnemigo.innerHTML = data.mascota
+    secuenciaAtaque()
+
+    sectionCanvasJuego.style.display = "none"
+    sectionAtaque.style.display = "flex"
+})
+
 if (anchoDelMapa > anchoMaximoMapa) {
     anchoDelMapa = anchoMaximoMapa - 20
 }
