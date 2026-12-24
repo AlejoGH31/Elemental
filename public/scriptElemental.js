@@ -807,7 +807,7 @@ function mostrarAvisoMapa(texto) {
     clearTimeout(timeoutAviso)
     timeoutAviso = setTimeout(() => {
         aviso.innerText = ""
-    }, 1) // 0.1 segundos
+    }, 1000) // 1 segundo
 }
 
 window.addEventListener("load", iniciarJuego)
