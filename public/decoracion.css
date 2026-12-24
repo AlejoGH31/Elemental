@@ -298,7 +298,7 @@ input:checked + label {
 
 #pantalla-tutorial {
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
     max-width: 500px;
     max-height: 800px;
     background-color: #224479;
