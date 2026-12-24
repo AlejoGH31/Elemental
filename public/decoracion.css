@@ -296,13 +296,15 @@ input:checked + label {
     border-radius: 10px;
 }
 
-#pantalla-tutorial body{
+#pantalla-tutorial {
     display: flex;
     flex-direction: row;
     max-width: 500px;
-    max-height: 1000px;
+    max-height: 800px;
     background-color: #224479;
 }
+
+
 
 @media (max-width: 500px) {
     .tarjetas, .tarjetas-ataque {
