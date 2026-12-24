@@ -296,6 +296,11 @@ input:checked + label {
     border-radius: 10px;
 }
 
+#contenedor-tutorial {
+    display: flex;
+    flex-direction: row;
+}
+
 #pantalla-tutorial {
     display: flex;
     flex-direction: column;
