@@ -301,9 +301,11 @@ input:checked + label {
     flex-direction: row;
     max-width: 500px;
     max-height: 1000px;
+    background-color: #224479;
 }
 
 #label-tutorial {
+    gap: 10px;
     display: flex;
     flex-direction: column;
     width: 100%;
