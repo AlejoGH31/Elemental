@@ -107,10 +107,31 @@ socket.on("estado", (jugadores) => {
             if (mascotaEnemiga) {
                 mascotaEnemiga.x = jugador.x
                 mascotaEnemiga.y = jugador.y
+                mascotaEnemiga.enCombate = jugador.enCombate
                 return mascotaEnemiga
             }
         }
     }).filter(Boolean)
+})
+
+socket.on("rivalDesconectado", () => {
+    alert("Tu rival se salió de la partida")
+    location.reload()
+})
+
+socket.on("combateIniciado", (data) => {
+    if (!enMapa) return // Si mi navegador ya entró al combate por su cuenta, no hago nada
+
+    detenerMovimiento()
+    clearInterval(intervalo)
+    enMapa = false
+
+    enemigoId = data.enemigoId
+    spanMascotaEnemigo.innerHTML = data.mascota
+    secuenciaAtaque()
+
+    sectionCanvasJuego.style.display = "none"
+    sectionAtaque.style.display = "flex"
 })
 
 if (anchoDelMapa > anchoMaximoMapa) {
@@ -168,7 +189,7 @@ const aquanut_ataques = [
     {nombre: "💧", id: "boton-agua"},
     {nombre: "💧", id: "boton-agua"},
     {nombre: "🔥", id: "boton-fuego"},
-    {nombre: "🌱", id: "boton-tierra"},
+    {nombre: "🍃", id: "boton-tierra"},
 ]
 
 const drakon_ataques = [
@@ -176,7 +197,7 @@ const drakon_ataques = [
     {nombre: "🔥", id: "boton-fuego"},
     {nombre: "🔥", id: "boton-fuego"},
     {nombre: "💧", id: "boton-agua"},
-    {nombre: "🌱", id: "boton-tierra"},
+    {nombre: "🍃", id: "boton-tierra"},
 ]
 
 const arbusto_ataques = [
@@ -557,15 +578,47 @@ function mensajeFinal(resultadoFinal) {
 
 // reinicia el juego completo, debido a que reinicia la pagina
 function reiniciarJuego() {
-    enMapa = false 
-    location.reload()
+    // 1. Limpiar los datos de la pelea anterior
+    ataqueDinamicoJugador = []
+    ataqueEnemigo = []
+    enemigoId = null
+    victoriasJugador = 0
+    victoriasEnemigo = 0
+
+    // 2. Limpiar los marcadores y textos en pantalla
+    spanVictoriasJugador.innerHTML = 0
+    spanVictoriasEnemigo.innerHTML = 0
+    ataquesDelJugador.innerHTML = ""
+    ataquesDelEnemigo.innerHTML = ""
+    sectionMensajes.innerHTML = ""
+
+    // 3. Recrear los botones de ataque activos (sin fondo gris)
+    extraerAtaques(guardarMascota)
+
+    // 4. Mover tu mascota a una posición aleatoria nueva
+    miPersonaje.x = aleatorio(0, mapaJuego.width - miPersonaje.ancho)
+    miPersonaje.y = aleatorio(0, mapaJuego.height - miPersonaje.alto)
+
+    // 5. Avisarle al servidor tu nueva posición y que ya estás libre
+    socket.emit("volverAlMapa", {
+        x: miPersonaje.x,
+        y: miPersonaje.y
+    })
+
+    // 6. Volver a mostrar el mapa y reactivar el movimiento
+    sectionAtaque.style.display = "none"
+    sectionReiniciar.style.display = "none"
+    sectionCanvasJuego.style.display = "flex"
+
+    clearInterval(intervalo)
+    iniciarMapa()
 }
 
 // funcion que usa una operacion matematica para generar un numero aleatorio entre un rango definido, se asigna un rango distinto dependiendo de la necesidad
 function aleatorio(min, max) {
     return Math.floor(Math.random() * (max - min + 1) + min)
 }
-
+//HOLAA
 // pinta la mascota y el mapa, la mascota se pinta con la diferencia de que se pintan las coordenadas en tiempo real de la mascota y poder llamar a la funcion "enviarPosicion" con esta informacion
 function pintarMascotaYJuego() {
     miPersonaje.x = miPersonaje.x + miPersonaje.velocidadX
@@ -730,6 +783,11 @@ function colisiones(enemigo) {
         return
     }
 
+    if (enemigo.enCombate) {
+        mostrarAvisoMapa("Este jugador ya está en combate")
+        return
+    }
+
     detenerMovimiento()
     clearInterval(intervalo)
     enMapa = false    
@@ -737,8 +795,20 @@ function colisiones(enemigo) {
     console.log("Hubo colision");
 
     enemigoId = enemigo.id
+    socket.emit("iniciarCombate", { enemigoId: enemigoId })
     sectionCanvasJuego.style.display = "none"
     sectionAtaque.style.display = "flex"
+}
+
+let timeoutAviso
+function mostrarAvisoMapa(texto) {
+    const aviso = document.getElementById("aviso-mapa")
+    if (!aviso) return
+    aviso.innerText = texto
+    clearTimeout(timeoutAviso)
+    timeoutAviso = setTimeout(() => {
+        aviso.innerText = ""
+    }, 1000) // 1 segundo
 }
 
 window.addEventListener("load", iniciarJuego)

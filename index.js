@@ -37,6 +37,8 @@ class Jugador {
     constructor(id) {
         this.id = id
         this.ultimoLatido = Date.now() // 🔥 NUEVO
+        this.enCombate = false
+        this.oponenteId = null
     }
 
     asignarMascota(mascota) {
@@ -63,7 +65,28 @@ class Mascota {
 io.on("connection", (socket) => {
     const jugador = new Jugador(socket.id)
     jugadores.push(jugador)
-    
+
+    socket.on("iniciarCombate", (data) => {
+    const jugador = jugadores.find(j => j.id === socket.id)
+    const enemigo = jugadores.find(j => j.id === data.enemigoId)
+
+    if (!jugador || !enemigo) return
+    // Si el enemigo ya pelea con otro distinto a mí, no deja entrar
+    if (enemigo.enCombate && enemigo.oponenteId !== socket.id) return
+    if (jugador.enCombate && jugador.oponenteId === enemigo.id) return
+
+    jugador.enCombate = true
+    jugador.oponenteId = enemigo.id
+    enemigo.enCombate = true
+    enemigo.oponenteId = jugador.id
+
+    // 👇 NUEVO: le avisa directo al enemigo para meterlo al combate
+    io.to(enemigo.id).emit("combateIniciado", {
+        enemigoId: jugador.id,
+        mascota: jugador.mascota ? jugador.mascota.nombre : ""
+    })
+    })
+
     socket.on("identificarJugador", async (idGuardado) => {
     try {
         if (idGuardado) {
@@ -114,26 +137,52 @@ io.on("connection", (socket) => {
 
     // 🔥 ATAQUES
     socket.on("ataque", (data) => {
+    const jugador = jugadores.find(j => j.id === socket.id)
+    const enemigo = jugadores.find(j => j.id === data.enemigoId)
 
-        const jugador = jugadores.find(j => j.id === socket.id)
+    if (jugador) {
+        jugador.ataques = data.ataque
+    }
 
-        if (jugador) {
-            jugador.ataques = data.ataque
-        }
+    io.to(data.enemigoId).emit("ataqueEnemigo", {
+        jugadorId: socket.id,
+        ataque: data.ataque
+    })
 
-        io.to(data.enemigoId).emit("ataqueEnemigo", {
-            jugadorId: socket.id,
-            ataque: data.ataque
-        })
+    // Si ambos ya atacaron, se termina el combate y se liberan
+    if (jugador && enemigo && jugador.ataques && enemigo.ataques) {
+        jugador.oponenteId = null
+        enemigo.oponenteId = null
+    }
+    })
+
+    socket.on("volverAlMapa", (data) => {
+    const jugador = jugadores.find(j => j.id === socket.id)
+
+    if (jugador) {
+        jugador.x = data.x
+        jugador.y = data.y
+        jugador.enCombate = false
+        jugador.oponenteId = null
+        jugador.ataques = null
+    }
     })
 
     // 🔥 DESCONEXIÓN REAL
     socket.on("disconnect", () => {
+    console.log("Jugador desconectado:", socket.id)
 
-        console.log("Jugador desconectado:", socket.id)
+    const jugador = jugadores.find(j => j.id === socket.id)
+    if (jugador && jugador.enCombate && jugador.oponenteId) {
+        const oponente = jugadores.find(j => j.id === jugador.oponenteId)
+        if (oponente) {
+            oponente.enCombate = false
+            oponente.oponenteId = null
+            io.to(oponente.id).emit("rivalDesconectado")
+        }
+    }
 
-        // eliminar jugador usando su socket.id
-        jugadores = jugadores.filter(j => j.id !== socket.id)
+    jugadores = jugadores.filter(j => j.id !== socket.id)
     })
 
     socket.on("heartbeat", () => {
@@ -143,7 +192,7 @@ io.on("connection", (socket) => {
             jugador.ultimoLatido = Date.now()
         }
     })
-})
+    }) // ✅
 
 setInterval(() => {
     io.emit("estado", jugadores)
