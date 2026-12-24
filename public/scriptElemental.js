@@ -188,7 +188,7 @@ const aquanut_ataques = [
     {nombre: "💧", id: "boton-agua"},
     {nombre: "💧", id: "boton-agua"},
     {nombre: "🔥", id: "boton-fuego"},
-    {nombre: "🌱", id: "boton-tierra"},
+    {nombre: "🍃", id: "boton-tierra"},
 ]
 
 const drakon_ataques = [
@@ -196,7 +196,7 @@ const drakon_ataques = [
     {nombre: "🔥", id: "boton-fuego"},
     {nombre: "🔥", id: "boton-fuego"},
     {nombre: "💧", id: "boton-agua"},
-    {nombre: "🌱", id: "boton-tierra"},
+    {nombre: "🍃", id: "boton-tierra"},
 ]
 
 const arbusto_ataques = [
@@ -783,7 +783,7 @@ function colisiones(enemigo) {
     }
 
     if (enemigo.enCombate) {
-        mostrarAvisoMapa("Ese jugador ya está en combate")
+        mostrarAvisoMapa("Este jugador ya está en combate")
         return
     }
 
