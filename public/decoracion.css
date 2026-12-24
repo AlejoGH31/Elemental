@@ -296,7 +296,7 @@ input:checked + label {
     border-radius: 10px;
 }
 
-#pantalla-tutorial{
+#pantalla-tutorial body{
     display: flex;
     flex-direction: row;
     max-width: 500px;
