@@ -296,15 +296,99 @@ input:checked + label {
     border-radius: 10px;
 }
 
-#pantalla-tutorial {
+#contenedor-tutorial {
     display: flex;
-    flex-direction: column;
-    max-width: 500px;
-    max-height: 800px;
-    background-color: #224479;
+    position: absolute;
+    right: 10%;
+    top: 20px;
+    max-width: 50vh;
+    max-height: 30vh;
 }
 
+#pantalla-tutorial {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 30vw;
+    height: 80vh;
+    background-color: #224479;
+    border-radius: 12px;
+    overflow: hidden;
+}
 
+/* Título "COMO JUGAR" más angosto y centrado, lejos de la X */
+#parrafo-jugar {
+    width: 65%;
+    margin: 5px 10px;
+    padding: 5px 25px;
+    background-color: #FAE002;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: bold;
+    color: black;
+    flex-shrink: 0;
+}
+
+#boton-cerrar {
+    position: absolute;
+    right: 10px;
+    top: 3px;
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+    padding: 0px;
+    margin: 0px;
+}
+
+#boton-cerrar img {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    padding: 0%;
+    justify-content: center;
+    align-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    margin: 0%;
+}
+
+/* Video con margen limpio a los lados */
+#pantalla-tutorial video {
+    width: calc(100% - 16px);
+    margin: 0 8px 6px 8px;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+/* Caja amarilla de los 6 puntos con scroll y buen espacio antes de la barra */
+#parrafo-tutorial {
+    flex: 1;
+    min-height: 0;
+    margin: 5px;
+    padding: 10px 18px 10px 10px; /* 18px a la derecha separa bien el texto de la scrollbar */
+    box-sizing: border-box;
+    background-color: #FAE002;
+    border-radius: 10px;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+    display: block;
+    text-align: left;
+    color: black;
+}
+
+#parrafo-tutorial::-webkit-scrollbar {
+    width: 6px;
+}
+
+#parrafo-tutorial::-webkit-scrollbar-track {
+    background: transparent;
+    margin: 6px 0;
+}
+
+#parrafo-tutorial::-webkit-scrollbar-thumb {
+    background-color: #224479;
+    border-radius: 10px;
+}
 
 @media (max-width: 500px) {
     .tarjetas, .tarjetas-ataque {
@@ -362,4 +446,198 @@ input:checked + label {
     background-color: yellow;
     border-radius: 10px;
     }
+
+    #contenedor-tutorial {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: fixed;
+        right: 1%;
+        top: 1%;
+        max-width: 90vh;
+        max-height: 90vh;
+    }
+
+    #pantalla-tutorial {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        width: 90vw;
+        height: 90vh;
+        background-color: #224479;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+/* Título "COMO JUGAR" más angosto y centrado, lejos de la X */
+#parrafo-jugar {
+    width: 69%;
+    margin: 5px 10px;
+    padding: 5px 25px;
+    background-color: #FAE002;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: bold;
+    color: black;
+    flex-shrink: 0;
+}
+
+#boton-cerrar {
+    position: absolute;
+    right: 10px;
+    top: 3px;
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+    padding: 0px;
+    margin: 0px;
+}
+
+#boton-cerrar img {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    padding: 0%;
+    justify-content: center;
+    align-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    margin: 0%;
+}
+
+/* Video con margen limpio a los lados */
+#pantalla-tutorial video {
+    width: calc(100% - 16px);
+    margin: 0 8px 6px 8px;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+/* Caja amarilla de los 6 puntos con scroll y buen espacio antes de la barra */
+#parrafo-tutorial {
+    flex: 1;
+    min-height: 0;
+    margin: 5px;
+    padding: 10px 18px 10px 10px; /* 18px a la derecha separa bien el texto de la scrollbar */
+    box-sizing: border-box;
+    background-color: #FAE002;
+    border-radius: 10px;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+    display: block;
+    text-align: left;
+    color: black;
+}
+
+#parrafo-tutorial::-webkit-scrollbar {
+    width: 6px;
+}
+
+#parrafo-tutorial::-webkit-scrollbar-track {
+    background: transparent;
+    margin: 6px 0;
+}
+
+#parrafo-tutorial::-webkit-scrollbar-thumb {
+    background-color: #224479;
+    border-radius: 10px;
+}
+}
+
+@media (max-width: 1300px) {
+    #contenedor-tutorial {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: fixed;
+        right: 20%;
+        top: 1%;
+        max-width: 90vh;
+        max-height: 90vh;
+    }
+
+    #pantalla-tutorial {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        width: 90vw;
+        height: 90vh;
+        background-color: #224479;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+/* Título "COMO JUGAR" más angosto y centrado, lejos de la X */
+#parrafo-jugar {
+    width: 83%;
+    margin: 5px 10px;
+    padding: 5px 25px;
+    background-color: #FAE002;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: bold;
+    color: black;
+    flex-shrink: 0;
+}
+
+#boton-cerrar {
+    position: absolute;
+    right: 10px;
+    top: 3px;
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+    padding: 0px;
+    margin: 0px;
+}
+
+#boton-cerrar img {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    padding: 0%;
+    justify-content: center;
+    align-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    margin: 0%;
+}
+
+/* Video con margen limpio a los lados */
+#pantalla-tutorial video {
+    width: calc(100% - 16px);
+    margin: 0 8px 6px 8px;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+/* Caja amarilla de los 6 puntos con scroll y buen espacio antes de la barra */
+#parrafo-tutorial {
+    flex: 1;
+    min-height: 0;
+    margin: 5px;
+    padding: 10px 18px 10px 10px; /* 18px a la derecha separa bien el texto de la scrollbar */
+    box-sizing: border-box;
+    background-color: #FAE002;
+    border-radius: 10px;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+    display: block;
+    text-align: left;
+    color: black;
+}
+
+#parrafo-tutorial::-webkit-scrollbar {
+    width: 6px;
+}
+
+#parrafo-tutorial::-webkit-scrollbar-track {
+    background: transparent;
+    margin: 6px 0;
+}
+
+#parrafo-tutorial::-webkit-scrollbar-thumb {
+    background-color: #224479;
+    border-radius: 10px;
+}
 }

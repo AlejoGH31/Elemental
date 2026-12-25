@@ -35,6 +35,7 @@ const regresarCreditos = document.getElementById("regresar-creditos")
 const regresarMascota = document.getElementById("regresar-mascota")
 const botonTutorial = document.getElementById("boton-tutorial")
 const pantallaTutorial = document.getElementById("pantalla-tutorial")
+const botonCerrar = document.getElementById("boton-cerrar")
 
 // variables globales
 let jugadorId // id de cada jugador
@@ -264,6 +265,11 @@ function iniciarJuego() {
 
 function mostrarTutorial() {
     pantallaTutorial.style.display = "flex"
+    botonCerrar.addEventListener("click", cerrarTutorial)
+}
+
+function cerrarTutorial() {
+    pantallaTutorial.style.display = "none"
 }
 //funcion que cancela todas las funciones y el pintado de un personaje que ya no esta en el juego
 function desconectarJugador() {
