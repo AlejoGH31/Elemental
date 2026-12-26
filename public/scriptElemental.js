@@ -37,6 +37,7 @@ const regresarMascota = document.getElementById("regresar-mascota")
 const botonTutorial = document.getElementById("boton-tutorial")
 const pantallaTutorial = document.getElementById("pantalla-tutorial")
 const botonCerrar = document.getElementById("boton-cerrar")
+const botonChamba = document.getElementById("chamba")
 
 // variables globales
 let jugadorId // id de cada jugador
@@ -260,10 +261,14 @@ function iniciarJuego() {
     botonJugar.addEventListener("click", empezarJuego)
     botonTutorial.addEventListener("click", mostrarTutorial)
     btnCreditos.addEventListener("click", mostrarCreditos)
+    botonChamba.addEventListener("click", buscarChambaUrgente)
 
     botonReiniciar.addEventListener("click", reiniciarJuego)
 }
 
+function buscarChambaUrgente() {
+    window.location.href = "https://co.computrabajo.com/";
+}
 function mostrarTutorial() {
     pantallaTutorial.style.display = "flex"
     botonCerrar.addEventListener("click", cerrarTutorial)
