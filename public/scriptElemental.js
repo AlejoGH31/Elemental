@@ -46,17 +46,16 @@ combateMusica.loop = true
 combateMusica.volume = 0.5
 
 const selectSFX = new Audio("./sfx/select-sfx.ogg")
-selectSFX.preload = "auto"
 selectSFX.volume = 1
 
 const ataqueAgua = new Audio("./sfx/ataque-agua.wav")
-selectSFX.volume = 1
+ataqueAgua.volume = 1
 
 const ataqueFuego = new Audio("./sfx/ataque-fuego.ogg")
-selectSFX.volume = 1
+ataqueFuego.volume = 1
 
 const ataqueHoja = new Audio("./sfx/ataque-hoja.mp3")
-selectSFX.volume = 1
+ataqueHoja.volume = 1
 
 // variables globales
 let jugadorId // id de cada jugador
