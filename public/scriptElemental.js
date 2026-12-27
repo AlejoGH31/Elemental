@@ -45,7 +45,7 @@ const combateMusica = new Audio("./music/combate-musica.ogg")
 combateMusica.loop = true
 combateMusica.volume = 0.5
 
-const selectSFX = new Audio("./sfx/select-sonido.ogg")
+const selectSFX = new Audio("./sfx/select-sfx.ogg")
 selectSFX.volume = 1
 
 const ataqueAgua = new Audio("./sfx/ataque-agua.wav")
