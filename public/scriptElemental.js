@@ -39,22 +39,22 @@ const botonCerrar = document.getElementById("boton-cerrar")
 
 const elementalMusica = new Audio("./music/elemental-musica.ogg")
 elementalMusica.loop = true
-elementalMusica.volume = 0.5
+elementalMusica.volume = 0.3
 
 const combateMusica = new Audio("./music/combate-musica.ogg")
 combateMusica.loop = true
-combateMusica.volume = 0.5
+combateMusica.volume = 0.3
 
-const selectSFX = new Audio("./SFX/select-sfx.ogg")
+const selectSFX = new Audio("./sonidos/select-sfx.ogg")
 selectSFX.volume = 1
 
-const ataqueAgua = new Audio("./SFX/ataque-agua.wav")
-ataqueAgua.volume = 1
-
-const ataqueFuego = new Audio("./SFX/ataque-fuego.ogg")
+const ataqueFuego = new Audio("./sonidos/ataque-fuego.ogg")
 ataqueFuego.volume = 1
 
-const ataqueHoja = new Audio("./SFX/ataque-hoja.mp3")
+const ataqueAgua = new Audio("./sonidos/ataque-agua.wav")
+ataqueAgua.volume = 1
+
+const ataqueHoja = new Audio("./sonidos/ataque-hoja.mp3")
 ataqueHoja.volume = 1
 
 // variables globales
@@ -429,17 +429,17 @@ function reproducirSFX(selectSFX) {
     selectSFX.play().catch(() => {})
 }
 
-function ataqueSFX(ataqueFuego) {
+function sonidoFuego(ataqueFuego) {
     ataqueFuego.currentTime = 0
     ataqueFuego.play().catch(() => {})
 }
 
-function ataqueSFX(ataqueAgua) {
+function sonidoAgua(ataqueAgua) {
     ataqueAgua.currentTime = 0
     ataqueAgua.play().catch(() => {})
 }
 
-function ataqueSFX(ataqueHoja) {
+function sonidoHoja(ataqueHoja) {
     ataqueHoja.currentTime = 0
     ataqueHoja.play().catch(() => {})
 }
@@ -494,21 +494,21 @@ function secuenciaAtaque() {
     botones.forEach((boton) => {
         boton.addEventListener("click", (e) => {
             if (e.target.textContent === "🔥") {
-                ataqueSFX(ataqueFuego)
+                sonidoFuego(ataqueFuego)
                 ataqueDinamicoJugador.push("FUEGO")
                 indexAtaqueJugador = ("FUEGO🔥")
                 console.log(ataqueDinamicoJugador)
                 boton.style.background = "grey"
                 boton.disabled = true
             } else if (e.target.textContent === "💧") {
-                ataqueSFX(ataqueAgua)
+                sonidoAgua(ataqueAgua)
                 ataqueDinamicoJugador.push("AGUA")
                 indexAtaqueJugador = ("AGUA💧")
                 console.log(ataqueDinamicoJugador)
                 boton.style.background = "grey"
                 boton.disabled = true
             } else {
-                ataqueSFX(ataqueHoja)
+                sonidoHoja(ataqueHoja)
                 ataqueDinamicoJugador.push("HOJA")
                 indexAtaqueJugador = ("HOJA🍃")
                 console.log(ataqueDinamicoJugador)
