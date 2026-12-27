@@ -51,7 +51,7 @@ selectSFX.volume = 1
 const ataqueFuego = new Audio("./sonidos/ataque-fuego.ogg")
 ataqueFuego.volume = 1
 
-const ataqueAgua = new Audio("./sonidos/ataque-agua.wav")
+const ataqueAgua = new Audio("./sonidos/ataque-agua.mp3")
 ataqueAgua.volume = 1
 
 const ataqueHoja = new Audio("./sonidos/ataque-hoja.mp3")
