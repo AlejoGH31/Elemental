@@ -1,4 +1,4 @@
-// referencias del html
+// referencias del html.
 const sectionAtaque = document.getElementById("SeleccionarAtaque")
 const sectionReiniciar = document.getElementById("ReiniciarJuego")
 const botonMascota = document.getElementById("boton-seleccionar")
