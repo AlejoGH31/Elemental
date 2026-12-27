@@ -39,6 +39,10 @@ const pantallaTutorial = document.getElementById("pantalla-tutorial")
 const botonCerrar = document.getElementById("boton-cerrar")
 const botonChamba = document.getElementById("chamba")
 
+const elementalMusica = new Audio("./music/elemental-musica.ogg")
+elementalMusica.loop = true
+elementalMusica.volume = 0.5
+
 // variables globales
 let jugadorId // id de cada jugador
 let jugadorIdGuardado
@@ -261,14 +265,9 @@ function iniciarJuego() {
     botonJugar.addEventListener("click", empezarJuego)
     botonTutorial.addEventListener("click", mostrarTutorial)
     btnCreditos.addEventListener("click", mostrarCreditos)
-    botonChamba.addEventListener("click", buscarChambaUrgente)
-
     botonReiniciar.addEventListener("click", reiniciarJuego)
 }
 
-function buscarChambaUrgente() {
-    window.location.href = "https://co.computrabajo.com/";
-}
 function mostrarTutorial() {
     pantallaTutorial.style.display = "flex"
     botonCerrar.addEventListener("click", cerrarTutorial)
@@ -827,5 +826,11 @@ function mostrarAvisoMapa(texto) {
         aviso.innerText = ""
     }, 1000) // 1 segundo
 }
+
+window.addEventListener("click", () => {
+    if (elementalMusica.paused) {
+        elementalMusica.play().catch(() => {})
+    }
+}, { once: true })
 
 window.addEventListener("load", iniciarJuego)
