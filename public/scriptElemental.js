@@ -43,6 +43,9 @@ const elementalMusica = new Audio("./music/elemental-musica.ogg")
 elementalMusica.loop = true
 elementalMusica.volume = 0.5
 
+const selectSFX = new Audio("./SFX/select-sfx.ogg")
+selectSFX.volume = 1
+
 // variables globales
 let jugadorId // id de cada jugador
 let jugadorIdGuardado
@@ -269,6 +272,7 @@ function iniciarJuego() {
 }
 
 function mostrarTutorial() {
+    reproducirSFX(selectSFX)
     pantallaTutorial.style.display = "flex"
     botonCerrar.addEventListener("click", cerrarTutorial)
 }
@@ -308,7 +312,7 @@ setInterval(() => {
     const ahora = Date.now()
 
     if (ahora - ultimoMovimiento > 60000) {
-        console.log("Inactivo 10s → desconectar")
+        console.log("Inactivo 1m → desconectar")
 
         desconectarJugador()
     }
@@ -336,17 +340,20 @@ if (dispositivoMovil()) {
 
 // funcion para mostras los creditos
 function mostrarCreditos() {
+    reproducirSFX(selectSFX)
     sectionMenuPrincipal.style.display = "none"
     pantallaCreditos.style.display = "flex"
     enMapa = false 
 }
 
 function regresarMascotaVentana() {
+    reproducirSFX(selectSFX)
     sectionMascota.style.display = "none"
     sectionMenuPrincipal.style.display = "flex"
 }
 // funcion para quitar los creditos
 function quitarCreditos() {
+    reproducirSFX(selectSFX)
     pantallaCreditos.style.display = "none"
     sectionMenuPrincipal.style.display = "flex"
     enMapa = false 
@@ -356,6 +363,7 @@ regresarCreditos.addEventListener("click", quitarCreditos)
 
 // oculta la seccion de elegir mascota y muestra el mapa del juego
 function empezarJuego() {
+    reproducirSFX(selectSFX)
     botonMascota.disabled = true
     if (!socket.connected) {
         socket.connect()
@@ -368,6 +376,7 @@ function empezarJuego() {
 
     sectionMascota.addEventListener("change", () => {
         if (mascota1.checked || mascota2.checked || mascota3.checked) {
+            reproducirSFX(selectSFX)
             console.log("Mascota seleccionada, boton habilitado")
             botonMascota.disabled = false
             botonMascota.addEventListener("click", seleccionarMascota)
@@ -384,6 +393,7 @@ function cerrarJuego() {
 
 // funcion para elegir mascota y guardar el id de la mascota
 function seleccionarMascota() {
+    reproducirSFX(selectSFX)
     if(mascota1.checked) {
         spanMascotaJugador.innerHTML = mascota1.id
         guardarMascota = mascota1.id
@@ -401,6 +411,11 @@ function seleccionarMascota() {
 
     sectionMascota.style.display = "none"
     sectionCanvasJuego.style.display = "flex"
+}
+
+function reproducirSFX(selectSFX) {
+    selectSFX.currentTime = 0
+    selectSFX.play().catch(() => {})
 }
 
 // le comunica al servidor que mascota eligio el jugador para mostrarlo a los demas jugadores
@@ -594,6 +609,7 @@ function mensajeFinal(resultadoFinal) {
 
 // reinicia el juego completo, debido a que reinicia la pagina
 function reiniciarJuego() {
+    reproducirSFX(selectSFX)
     // 1. Limpiar los datos de la pelea anterior
     ataqueDinamicoJugador = []
     ataqueEnemigo = []
