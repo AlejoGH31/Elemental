@@ -154,6 +154,8 @@ socket.on("combateIniciado", (data) => {
 
     sectionCanvasJuego.style.display = "none"
     sectionAtaque.style.display = "flex"
+
+    iniciarMusicaCombate()
 })
 
 if (anchoDelMapa > anchoMaximoMapa) {
@@ -422,6 +424,11 @@ function seleccionarMascota() {
 
     sectionMascota.style.display = "none"
     sectionCanvasJuego.style.display = "flex"
+}
+
+function iniciarMusicaCombate() {
+    elementalMusica.pause()
+    cancionCombate(combateMusica)
 }
 
 function musicaFondo(elementalMusica) {
@@ -876,10 +883,8 @@ function colisiones(enemigo) {
     socket.emit("iniciarCombate", { enemigoId: enemigoId })
     sectionCanvasJuego.style.display = "none"
     sectionAtaque.style.display = "flex"
-
-    elementalMusica.pause()
-    cancionCombate(combateMusica)
-
+    
+    iniciarMusicaCombate()
 }
 
 
