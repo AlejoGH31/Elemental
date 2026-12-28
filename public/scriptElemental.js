@@ -424,6 +424,16 @@ function seleccionarMascota() {
     sectionCanvasJuego.style.display = "flex"
 }
 
+function musicaFondo(elementalMusica) {
+    elementalMusica.currentTime = 0
+    elementalMusica.play().catch(() => {})
+}
+
+function cancionCombate(combateMusica) {
+    combateMusica.currentTime = 0
+    combateMusica.play().catch(() => {})
+}
+
 function reproducirSFX(selectSFX) {
     selectSFX.currentTime = 0
     selectSFX.play().catch(() => {})
@@ -444,6 +454,11 @@ function sonidoHoja(ataqueHoja) {
     ataqueHoja.play().catch(() => {})
 }
 
+function musicaCombate(combateMusica) {
+    combateMusica.currentTime = 0
+    combateMusica.play().catch(() => {})
+}
+
 // le comunica al servidor que mascota eligio el jugador para mostrarlo a los demas jugadores
 function mascotaSeleccionada(guardarMascota) {
     socket.emit("seleccionarMascota", {
@@ -453,6 +468,8 @@ function mascotaSeleccionada(guardarMascota) {
 
 // inicia el mapa y la logica del jugador en el mapa
 function iniciarMapa() {
+    combateMusica.pause()
+    musicaFondo(elementalMusica)
     miPersonaje = obtenerObjetoMascota(guardarMascota)
     intervalo = setInterval(pintarMascotaYJuego, 100)
     window.addEventListener("keydown", teclas)
@@ -859,7 +876,12 @@ function colisiones(enemigo) {
     socket.emit("iniciarCombate", { enemigoId: enemigoId })
     sectionCanvasJuego.style.display = "none"
     sectionAtaque.style.display = "flex"
+
+    elementalMusica.pause()
+    cancionCombate(combateMusica)
+
 }
+
 
 let timeoutAviso
 function mostrarAvisoMapa(texto) {
