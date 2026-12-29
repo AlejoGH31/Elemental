@@ -7,17 +7,32 @@
     </head>
     <body>
         <section id="menu-principal">
+            <div id="contenedor-ajustes">
+                <button id="btn-ajustes"><img src="./assets/icono-ajustes.png"></button>
+                <p id="btn-textoAjustes">AJUSTES</p>
+            </div>
+
             <img id="titulo-juego" src="./assets/Titulo Elemental.png">
             <button class ="botones-principales" id="boton-jugar">JUGAR</button>
             <button class ="botones-principales" id="boton-tutorial">COMO JUGAR</button>
             <button class ="botones-principales" id="boton-creditos">CREDITOS</button>
             <p id="jugador-id">ID: ...</p>
             <p id="version">v1.1.0</p>
+        
+        <div id="ventana-ajustes" class="ventana">
+            <button class="boton-cerrar" id="boton-cerrar"><img src="./assets/boton-cerrar.jpg"></button>
+            <h3 class="titulo-ajustes">AJUSTES</h3>
 
+            <p class="fila-texto">MÚSICA</p>
+            <button id="btn-ajustesMusica"><img id="icono-musica" src="./assets/icono-audio.png" alt="Música"></button>
+            <p class="fila-texto">SFX</p>
+            <button id="btn-ajustesSFX"><img id="icono-sfx" src="./assets/icono-sfx.png" alt="SFX"></button>
+        </div>
+        
         <section id="contenedor-tutorial">
-        <div id="pantalla-tutorial">
+        <div id="pantalla-tutorial" class="ventana">
                     <p id="parrafo-jugar">COMO JUGAR</p>
-                    <button id="boton-cerrar"><img src="./assets/boton-cerrar.jpg"></button>
+                    <button id="boton-cerrar" class="boton-cerrar"><img src="./assets/boton-cerrar.jpg"></button>
                     <video id="video-tutorial" controls>
                         <source src="./assets/tutorial.mp4" type="video/mp4">
                     </video>
@@ -48,8 +63,6 @@
         </section>
 
         <section id="SeleccionarMascota">
-            <h1 class="titulo">ELEMENTAL</h1>
-
             <h2 class="subtitulo">Elige tu mascota:</h2>
 
             <button id="regresar-mascota" class="regresar-icono"><img src="./assets/icono-regresar.png"></button>
@@ -61,6 +74,8 @@
 
             <button id="boton-seleccionar">SELECCIONAR</button>
         </section>
+
+        <div informacion-personajes></div>
 
         <section id="canvas-juego">
             <h2 class="subtitulo">Recorre el mapa con tu mascota</h2>

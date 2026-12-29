@@ -24,7 +24,6 @@ const mapaJuego = document.getElementById("mapa-juego")
 const flechasDispositivo = document.getElementById("flechas")
 const sectionMenuPrincipal = document.getElementById("menu-principal")
 const botonJugar = document.getElementById("boton-jugar")
-const quitarJuego = document.getElementById("quitar-juego")
 const btnArriba = document.getElementById("b-arriba")
 const btnAbajo = document.getElementById("b-abajo")
 const btnIzquierda = document.getElementById("b-izquierda")
@@ -35,7 +34,13 @@ const regresarCreditos = document.getElementById("regresar-creditos")
 const regresarMascota = document.getElementById("regresar-mascota")
 const botonTutorial = document.getElementById("boton-tutorial")
 const pantallaTutorial = document.getElementById("pantalla-tutorial")
-const botonCerrar = document.getElementById("boton-cerrar")
+const iconoMusica = document.getElementById("icono-musica")
+const iconoSFX = document.getElementById("icono-sfx")
+const botonMusica = document.getElementById("btn-ajustesMusica")
+const botonSFX = document.getElementById("btn-ajustesSFX")
+const botonAjustes = document.getElementById("btn-ajustes")
+const textoBotonAjustes = document.getElementById("btn-textoAjustes")
+const ventanaAjustes = document.getElementById("ventana-ajustes")
 
 const elementalMusica = new Audio("./music/elemental-musica.ogg")
 elementalMusica.loop = true
@@ -75,7 +80,7 @@ let ataquesPersonajeEnemigo = [] // botones de ataque dinamicos, segun el person
 let ataqueDinamicoJugador = [] // botones de ataque dinamicos, segun el personaje elegido por el jugador
 let botonFuego
 let botonAgua
-let botonTierra
+let botonHoja
 let botones = [] 
 let indexAtaqueJugador
 let indexAtaqueEnemigo
@@ -91,6 +96,8 @@ const anchoMaximoMapa = 500
 let opcionDeAtaques
 let enMapa = false // controla si el jugador esta en el mapa para el sistema de desconexión por inactividad
 let ultimoMovimiento = Date.now() // el ultimo movimiento del jugador es ahora
+let musicaSilenciada = false
+let sfxSilenciado = false
 
 const socket = io();
 
@@ -277,22 +284,33 @@ function iniciarJuego() {
     sectionCanvasJuego.style.display = "none"
     regresarMascota.style.display = "none"
     pantallaTutorial.style.display = "none"
+    ventanaAjustes.style.display = "none"
 
     botonJugar.addEventListener("click", empezarJuego)
     botonTutorial.addEventListener("click", mostrarTutorial)
     btnCreditos.addEventListener("click", mostrarCreditos)
     botonReiniciar.addEventListener("click", reiniciarJuego)
+    botonAjustes.addEventListener("click", abrirAjustes)
+    textoBotonAjustes.addEventListener("click", abrirAjustes)
+}
+
+document.querySelectorAll(".boton-cerrar").forEach((boton) => {
+    boton.addEventListener("click", () => {
+        const ventana = boton.closest(".ventana")
+        ventana.style.display = "none"
+    })
+})
+
+function abrirAjustes() {
+    reproducirSFX(selectSFX)
+    ventanaAjustes.style.display = "grid"
 }
 
 function mostrarTutorial() {
     reproducirSFX(selectSFX)
     pantallaTutorial.style.display = "flex"
-    botonCerrar.addEventListener("click", cerrarTutorial)
 }
 
-function cerrarTutorial() {
-    pantallaTutorial.style.display = "none"
-}
 //funcion que cancela todas las funciones y el pintado de un personaje que ya no esta en el juego
 function desconectarJugador() {
     socket.disconnect()
@@ -399,11 +417,6 @@ function empezarJuego() {
 
 regresarMascota.addEventListener("click", regresarMascotaVentana)
 
-// cierra el juego completo
-function cerrarJuego() {
-    window.close();
-}
-
 // funcion para elegir mascota y guardar el id de la mascota
 function seleccionarMascota() {
     reproducirSFX(selectSFX)
@@ -427,43 +440,45 @@ function seleccionarMascota() {
 }
 
 function iniciarMusicaCombate() {
+    if (musicaSilenciada) return
     elementalMusica.pause()
     cancionCombate(combateMusica)
 }
 
 function musicaFondo(elementalMusica) {
+    if (musicaSilenciada) return
     elementalMusica.currentTime = 0
     elementalMusica.play().catch(() => {})
 }
 
 function cancionCombate(combateMusica) {
+    if (musicaSilenciada) return
     combateMusica.currentTime = 0
     combateMusica.play().catch(() => {})
 }
 
 function reproducirSFX(selectSFX) {
+    if (sfxSilenciado) return
     selectSFX.currentTime = 0
     selectSFX.play().catch(() => {})
 }
 
 function sonidoFuego(ataqueFuego) {
+    if (sfxSilenciado) return
     ataqueFuego.currentTime = 0
     ataqueFuego.play().catch(() => {})
 }
 
 function sonidoAgua(ataqueAgua) {
+    if (sfxSilenciado) return
     ataqueAgua.currentTime = 0
     ataqueAgua.play().catch(() => {})
 }
 
 function sonidoHoja(ataqueHoja) {
+    if (sfxSilenciado) return
     ataqueHoja.currentTime = 0
     ataqueHoja.play().catch(() => {})
-}
-
-function musicaCombate(combateMusica) {
-    combateMusica.currentTime = 0
-    combateMusica.play().catch(() => {})
 }
 
 // le comunica al servidor que mascota eligio el jugador para mostrarlo a los demas jugadores
@@ -472,6 +487,32 @@ function mascotaSeleccionada(guardarMascota) {
         mascota: guardarMascota
     })
 }
+
+botonMusica.addEventListener("click", () => {
+    musicaSilenciada = !musicaSilenciada
+
+    if (musicaSilenciada) {
+        elementalMusica.pause()
+        combateMusica.pause()
+    } else {
+        elementalMusica.play().catch(() => {})
+    }
+
+    iconoMusica.src = musicaSilenciada ? "./assets/icono-noMusica.png" : "./assets/icono-audio.png"
+})
+
+botonSFX.addEventListener("click", () => {
+    sfxSilenciado = !sfxSilenciado
+
+    if (sfxSilenciado) {
+        selectSFX.pause()
+        ataqueFuego.pause()
+        ataqueAgua.pause()
+        ataqueHoja.pause()
+    }
+
+    iconoSFX.src = sfxSilenciado ? "./assets/icono-noSFX.png" : "./assets/icono-sfx.png"
+})
 
 // inicia el mapa y la logica del jugador en el mapa
 function iniciarMapa() {
@@ -508,8 +549,8 @@ function mostrarAtaques(ataquesDPP) {
     })
 
     botonFuego = document.getElementById("boton-fuego")
-    botonAgua= document.getElementById("boton-agua")
-    botonArbusto = document.getElementById("boton-arbusto")
+    botonAgua = document.getElementById("boton-agua")
+    botonHoja = document.getElementById("boton-arbusto")
     botones = document.querySelectorAll(".BAtaque")
 }
 

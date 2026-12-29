@@ -5,9 +5,8 @@ body {
     font-optical-sizing: auto;
     font-weight: 400;
     font-style: normal;
-    background: url(./assets/fondo-juego.jpg) no-repeat center center fixed;
+    background-color: #224479;
     background-size: cover;
-    overflow-y: scroll;
 }
 
 #SeleccionarMascota {
@@ -34,6 +33,7 @@ body {
 
 .tarjetas, .tarjetas-ataque {
     display: flex;
+    flex-direction: column;
 }
 
 .tarjeta-de-elemental {
@@ -311,7 +311,8 @@ input:checked + label {
     flex-direction: column;
     width: 30vw;
     height: 80vh;
-    background-color: #224479;
+    border-color: grey;
+    background-color: #5d6f8c;
     border-radius: 12px;
     overflow: hidden;
 }
@@ -354,7 +355,7 @@ input:checked + label {
 
 /* Video con margen limpio a los lados */
 #pantalla-tutorial video {
-    width: calc(100% - 16px);
+    width: calc(100% - 15px);
     margin: 0 8px 6px 8px;
     border-radius: 8px;
     flex-shrink: 0;
@@ -376,6 +377,60 @@ input:checked + label {
     color: black;
 }
 
+#ventana-ajustes {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 columnas iguales: izquierda texto | derecha ícono */
+    width: 260px;
+    background-color: #FAE002;
+    border: 2px solid black;
+    border-radius: 12px;
+    overflow: hidden;
+    position: absolute;
+    top: 38%;
+;   left: 10%;
+}
+
+/* Fila 1: AJUSTES ocupa las 2 columnas completas */
+#ventana-ajustes .titulo-ajustes {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 10px;
+    text-align: center;
+    border-bottom: 2px solid black;
+}
+
+/* Columna izquierda: MÚSICA y SFX */
+#ventana-ajustes .fila-texto {
+    margin: 0;
+    padding: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    border-right: 2px solid black;
+    border-bottom: 2px solid black;
+}
+
+/* Columna derecha: los botones centrados en su celda */
+#btn-ajustesMusica, #btn-ajustesSFX {
+    width: 100%;
+    height: 100%;
+    padding: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid black;
+    cursor: pointer;
+}
+
+#btn-ajustesMusica img, #btn-ajustesSFX img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
 #parrafo-tutorial::-webkit-scrollbar {
     width: 6px;
 }
@@ -388,6 +443,37 @@ input:checked + label {
 #parrafo-tutorial::-webkit-scrollbar-thumb {
     background-color: #224479;
     border-radius: 10px;
+}
+
+#contenedor-ajustes {
+    display: flex;
+    width: 80px;
+    height: 80px;
+    flex-direction: column;
+    position: absolute;
+    left: 1%;
+    top: 1,5%;
+}
+
+#btn-ajustes, #btn-ajustes img {
+    display: flex;
+    width: 80px;
+    height: 80px;
+    background: transparent;
+    align-items: center;
+    justify-content: center;
+    border: transparent;
+}
+
+#btn-textoAjustes {
+    display: flex;  
+    position: relative;
+    bottom: 30%;
+    border-radius: 10px;
+    border: 2px, black, solid;
+    width: 80px;
+    background-color: #6c6a6a;
+    
 }
 
 @media (max-width: 1300px) {
