@@ -82,11 +82,19 @@ input {
     display: none;
 }
 
-input:checked + label {
-    border-top: 3px solid red;
-    border-radius: 0px;
-    background-color: rgb(0, 255, 0);
-    animation: alternate;
+input:checked + label[for="Aquanut"] {
+    background-color: rgb(0, 153, 255);
+    outline: 5px dashed rgb(0, 119, 255);
+}
+
+input:checked + label[for="Drakon"] {
+    background-color: rgb(255, 0, 0);
+    outline: 5px dashed rgb(125, 0, 0);
+}
+
+input:checked + label[for="Arbusto"] {
+    background-color: rgb(3, 103, 3);
+    outline: 5px dashed rgb(0, 255, 0);
 }
 
 #SeleccionarAtaque {
@@ -473,6 +481,21 @@ input:checked + label {
     border: 2px, black, solid;
     width: 80px;
     background-color: #6c6a6a;
+}
+
+label[for="Aquanut"] {
+    background-color: #38bff842;
+    border-color: #0088ff;
+}
+
+label[for="Drakon"] {
+    background-color: #ff000033;
+    border-color: #ff0000;
+}
+
+label[for="Arbusto"] {
+    background-color: #00ff0d57;
+    border-color: #09ff00;
 }
 
 @media (max-width: 1300px) {
