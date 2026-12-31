@@ -59,7 +59,7 @@ body {
     height: 106px;
 }
 
-#boton-seleccionar {
+.select-personaje {
     width: 200px;
     height: 30px;
     margin: 5px;
@@ -547,10 +547,11 @@ label[for="Arbusto"] {
     display: none;
     position: absolute;
     left: 50%;          /* Su borde izquierdo topa justo con la mitad de la pantalla */
+    max-width: fit-content;
     width: 45vw;        /* Ocupa desde la mitad hasta casi el borde derecho */
     padding: 15px;
     box-sizing: border-box;
-    background-color: #FAE002;
+    background-color: #228af9;
     border: 2px solid black;
     border-radius: 16px;
 }
@@ -562,6 +563,94 @@ label[for="Arbusto"] {
 #layout-mascotas.con-info #info-personaje {
     display: block;
     animation: entrarInfo 0.5s ease forwards;
+}
+
+.tarjeta-info {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+}
+
+.fondo-fotoMascota {
+    display: flex;
+    background-color: rgba(78, 78, 78, 0.801);
+    border: 2px solid gold;
+    max-width: 150px;
+    max-height: 150px;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+}
+
+.foto-infoPersonajes {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80%;
+    height: 80%;
+}
+
+#foto-infoDrakon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80%;
+    height: 80%;
+}
+
+.select-personaje {
+    position: relative;
+    z-index: 0;
+    overflow: hidden;       /* Recorta la luz a la forma del botón */
+    width: 200px;
+    height: 40px;
+    border: none;
+    border-radius: 20px;
+    font-family: "Playfair Display", serif;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba(250, 224, 2, 0.6); /* Brillo suave */
+}
+
+/* Capa 1: el haz de luz que da vueltas detrás */
+.select-personaje::before {
+    content: "";
+    position: absolute;
+    z-index: -2;
+    top: 50%;
+    left: 50%;
+    width: 260px;
+    height: 260px;
+    background: conic-gradient(transparent 50%, var(--color-luz) 100%);
+    animation: girarBorde 1s linear infinite;
+}
+
+#btn-aquanut { 
+    --color-luz: #0800ff;
+    border: 2px solid black;
+}
+#btn-drakon  { 
+    --color-luz: #ff2a00; 
+    border: 2px solid black;
+}
+#btn-arbusto { 
+    --color-luz: #094c00; 
+    border: 2px solid black;
+}
+
+/* Capa 2: el relleno interior que deja ver solo 3px del borde animado */
+.select-personaje::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 3px;             /* Grosor del borde luminoso */
+    background-color: #FAE002;
+    border-radius: 17px;
+}
+
+@keyframes girarBorde {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to   { transform: translate(-50%, -50%) rotate(360deg); }
 }
 
 /* Las tarjetas pasan de la mitad exacta de la pantalla al lado izquierdo */

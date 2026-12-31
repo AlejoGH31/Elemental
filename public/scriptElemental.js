@@ -1,7 +1,6 @@
 // referencias del html.
 const sectionAtaque = document.getElementById("SeleccionarAtaque")
 const sectionReiniciar = document.getElementById("ReiniciarJuego")
-const botonMascota = document.getElementById("boton-seleccionar")
 const botonReiniciar = document.getElementById("boton-reiniciar")
 
 const sectionMascota = document.getElementById("SeleccionarMascota")
@@ -305,6 +304,10 @@ document.querySelectorAll(".boton-cerrar").forEach((boton) => {
     })
 })
 
+document.querySelectorAll(".select-personaje").forEach((boton) => {
+    boton.addEventListener("click", seleccionarMascota)
+})
+
 function abrirAjustes() {
     reproducirSFX(selectSFX)
     desenfoqueFondo.style.display = "block"
@@ -314,6 +317,7 @@ function abrirAjustes() {
 function mostrarTutorial() {
     reproducirSFX(selectSFX)
     pantallaTutorial.style.display = "flex"
+    desenfoqueFondo.style.display = "flex"
 }
 
 //funcion que cancela todas las funciones y el pintado de un personaje que ya no esta en el juego
@@ -404,7 +408,6 @@ regresarCreditos.addEventListener("click", quitarCreditos)
 // oculta la seccion de elegir mascota y muestra el mapa del juego
 function empezarJuego() {
     reproducirSFX(selectSFX)
-    botonMascota.disabled = true
     if (!socket.connected) {
         socket.connect()
     }
@@ -418,19 +421,22 @@ function empezarJuego() {
     if (mascota1.checked || mascota2.checked || mascota3.checked) {
         reproducirSFX(selectSFX)
         console.log("Mascota seleccionada, boton habilitado")
-        botonMascota.disabled = false
-        botonMascota.addEventListener("click", seleccionarMascota)
 
         // Aquí activas la animación para cualquiera de las 3:
         layoutMascotas.classList.add("con-info")
 
-        // Y aquí cambias el texto según cuál marcó:
+        document.querySelectorAll(".tarjeta-info").forEach((tarjeta) => {
+            tarjeta.style.display = "none"
+        })
+
         if (mascota1.checked) {
-            infoPersonaje.innerHTML = "<h3>Aquanut</h3><p>Info de Aquanut...</p>"
+            document.getElementById("info-Aquanut").style.display = "flex"
         } else if (mascota2.checked) {
-            infoPersonaje.innerHTML = "<h3>Drakon</h3><p>Info de Drakon...</p>"
-        } else if (mascota3.checked) {
-            infoPersonaje.innerHTML = "<h3>Arbusto</h3><p>Info de Arbusto...</p>"
+            const infoDrakon = document.getElementById("info-Drakon")
+            if (infoDrakon) infoDrakon.style.display = "flex"
+        } else {
+            const infoArbusto = document.getElementById("info-Arbusto")
+            if (infoArbusto) infoArbusto.style.display = "flex"
         }
     }
 })
