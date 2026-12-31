@@ -97,12 +97,6 @@ input:checked + label[for="Arbusto"] {
     outline: 5px dashed rgb(0, 255, 0);
 }
 
-#SeleccionarAtaque {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
 .boton-ataque {
     background-color: #FAE002;
     border-radius: 20px;
@@ -532,6 +526,62 @@ label[for="Arbusto"] {
     font-size: 25px;
     margin: 10px;
     border-radius: 20px;
+}
+
+/* Arranca oculta y en position: absolute para NO empujar de golpe a las tarjetas */
+#SeleccionarMascota {
+    width: 100%;
+    overflow-x: hidden; /* Esconde lo que está afuera de la pantalla sin crear barra de scroll */
+}
+
+#layout-mascotas {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100vw;        /* Usa TODA la pantalla, sin max-width */
+    min-height: 550px;  /* Altura suficiente para las 3 tarjetas apiladas */
+}
+
+#info-personaje {
+    display: none;
+    position: absolute;
+    left: 50%;          /* Su borde izquierdo topa justo con la mitad de la pantalla */
+    width: 45vw;        /* Ocupa desde la mitad hasta casi el borde derecho */
+    padding: 15px;
+    box-sizing: border-box;
+    background-color: #FAE002;
+    border: 2px solid black;
+    border-radius: 16px;
+}
+
+#layout-mascotas.con-info #contenedor-tarjetas {
+    animation: moverIzquierda 0.5s ease forwards;
+}
+
+#layout-mascotas.con-info #info-personaje {
+    display: block;
+    animation: entrarInfo 0.5s ease forwards;
+}
+
+/* Las tarjetas pasan de la mitad exacta de la pantalla al lado izquierdo */
+@keyframes moverIzquierda {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-35vw); /* Súbelo a -40vw si las quieres más pegadas al borde izquierdo */
+    }
+}
+
+/* La info entra desde afuera del borde derecho (55vw) hasta topar con la mitad (left: 50%) */
+@keyframes entrarInfo {
+    from {
+        transform: translateX(55vw); /* Si la quieres entrando desde el borde IZQUIERDO, pon -100vw */
+    }
+    to {
+        transform: translateX(0);
+    }
 }
 
 @media (max-width: 1300px) {
