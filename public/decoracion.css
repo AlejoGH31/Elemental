@@ -748,4 +748,36 @@ label[for="Arbusto"] {
     background-color: #224479;
     border-radius: 10px;
 }
+
+#contenedor-ajustes {
+    display: flex;
+    width: 70px;
+    height: 70px;
+    flex-direction: column;
+    position: absolute;
+    left: 40%;
+    bottom: 5%;
+}
+
+#btn-ajustes, #btn-ajustes img {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    align-items: center;
+    justify-content: center;
+    border: transparent;
+}
+
+#btn-textoAjustes {
+    display: flex;  
+    position: relative;
+    bottom: 30%;
+    border-radius: 10px;
+    border: 2px solid black;
+    background-color:rgba(3, 147, 230, 0.558);
+    width: 100%;
+    background-color: #6c6a6a;
+}
+
 }
