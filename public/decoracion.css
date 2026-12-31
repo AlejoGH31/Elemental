@@ -218,7 +218,8 @@ input:checked + label[for="Arbusto"] {
     flex-wrap: wrap;
     justify-content: center;
     align-content: center;
-    height: 700px;
+    height: 100%;
+    width: 100%;
 }
 
 .botones-principales {
@@ -391,8 +392,8 @@ input:checked + label[for="Arbusto"] {
     display: grid;
     grid-template-columns: 1fr 1fr; /* 2 columnas iguales: izquierda texto | derecha ícono */
     width: 260px;
-    background-color: #5e51d6;
-    border: 2px solid #3b2cc3;
+    background-color: hsl(215, 74%, 48%);
+    border: 2px solid #1340a7;
     border-radius: 12px;
     overflow: hidden;
     position: absolute;
@@ -496,6 +497,16 @@ label[for="Drakon"] {
 label[for="Arbusto"] {
     background-color: #00ff0d57;
     border-color: #09ff00;
+}
+
+.botones-secundarios {
+    background-color: #0088ff;
+    border: 2px solid #0004ff;
+    width: 250px;
+    height: 50px;
+    font-size: 25px;
+    margin: 10px;
+    border-radius: 20px;
 }
 
 @media (max-width: 1300px) {
@@ -755,7 +766,8 @@ label[for="Arbusto"] {
     height: 70px;
     flex-direction: column;
     position: absolute;
-    left: 40%;
+    left: 0%;
+    margin: 0px;
     bottom: 5%;
 }
 
@@ -780,4 +792,17 @@ label[for="Arbusto"] {
     background-color: #6c6a6a;
 }
 
+#ventana-ajustes {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 columnas iguales: izquierda texto | derecha ícono */
+    width: 260px;
+    background-color: hsl(215, 74%, 48%);
+    border: 2px solid #1340a7;
+    border-radius: 12px;
+    overflow: hidden;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
 }
