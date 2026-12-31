@@ -41,6 +41,7 @@ const botonSFX = document.getElementById("btn-ajustesSFX")
 const botonAjustes = document.getElementById("btn-ajustes")
 const textoBotonAjustes = document.getElementById("btn-textoAjustes")
 const ventanaAjustes = document.getElementById("ventana-ajustes")
+const desenfoque = document.getElementById("fondo-ajustes")
 
 const elementalMusica = new Audio("./music/elemental-musica.ogg")
 elementalMusica.loop = true
@@ -298,12 +299,14 @@ document.querySelectorAll(".boton-cerrar").forEach((boton) => {
     boton.addEventListener("click", () => {
         const ventana = boton.closest(".ventana")
         ventana.style.display = "none"
+        desenfoque.style.display = "none"
     })
 })
 
 function abrirAjustes() {
     reproducirSFX(selectSFX)
     ventanaAjustes.style.display = "grid"
+    desenfoque.style.display = "flex"
 }
 
 function mostrarTutorial() {

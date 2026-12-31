@@ -509,6 +509,14 @@ label[for="Arbusto"] {
     border-radius: 20px;
 }
 
+.desenfoque {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0,0,0,0.5);
+    backdrop-filter: blur(5px);
+    z-index: 100;
+}
 @media (max-width: 1300px) {
     #contenedor-tutorial {
         display: flex;
