@@ -388,9 +388,20 @@ input:checked + label[for="Arbusto"] {
     color: black;
 }
 
+.desenfoque {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: transparent;
+    backdrop-filter: none;
+    pointer-events: none; /* Deja hacer clic en el resto del menú en PC */
+    z-index: 100;
+}
+
+/* Agregamos pointer-events: auto a #ventana-ajustes para que sus botones SÍ reciban clics */
 #ventana-ajustes {
     display: grid;
-    grid-template-columns: 1fr 1fr; /* 2 columnas iguales: izquierda texto | derecha ícono */
+    grid-template-columns: 1fr 1fr;
     width: 260px;
     background-color: hsl(215, 74%, 48%);
     border: 2px solid #1340a7;
@@ -399,6 +410,7 @@ input:checked + label[for="Arbusto"] {
     position: absolute;
     top: 38%;
     left: 10%;
+    pointer-events: auto;
 }
 
 /* Fila 1: AJUSTES ocupa las 2 columnas completas */
@@ -456,31 +468,44 @@ input:checked + label[for="Arbusto"] {
 
 #contenedor-ajustes {
     display: flex;
-    width: 80px;
-    height: 80px;
     flex-direction: column;
+    align-items: center;   /* Centra horizontalmente la tuerca y la cajita */
+    width: 80px;
+    height: 100px;
     position: absolute;
     left: 1%;
-    top: 1,5%;
+    top: 50%;
 }
 
-#btn-ajustes, #btn-ajustes img {
+#btn-ajustes {
     display: flex;
-    width: 80px;
-    height: 80px;
+    width: 100%;
+    height: 100%;
+    padding: 0;            /* Quita el relleno por defecto del <button> */
     background: transparent;
+    border: none;
     align-items: center;
     justify-content: center;
-    border: transparent;
+    cursor: pointer;
+}
+
+#btn-ajustes img {
+    width: 90%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
 }
 
 #btn-textoAjustes {
-    display: flex;  
+    display: flex;
+    justify-content: center;
+    box-sizing: border-box; /* Hace que el borde de 2px cuente DENTRO del 100% */
     position: relative;
-    bottom: 30%;
+    bottom: 20%;
+    width: 100%;
+    height: 100%;
     border-radius: 10px;
-    border: 2px, black, solid;
-    width: 80px;
+    border: 2px solid black; /* Sin comas */
     background-color: #6c6a6a;
 }
 
@@ -509,14 +534,6 @@ label[for="Arbusto"] {
     border-radius: 20px;
 }
 
-.desenfoque {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background-color: rgba(0,0,0,0.5);
-    backdrop-filter: blur(5px);
-    z-index: 100;
-}
 @media (max-width: 1300px) {
     #contenedor-tutorial {
         display: flex;
@@ -614,6 +631,21 @@ label[for="Arbusto"] {
     background-color: #224479;
     border-radius: 10px;
 }
+}
+
+
+@media (max-width: 1000px) {
+    .desenfoque {
+        background-color: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(5px);
+        pointer-events: auto; /* Bloquea clics atrás mientras ajustes está abierto */
+    }
+
+    #ventana-ajustes {
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
 }
 
 @media (max-width: 500px) {
@@ -774,14 +806,14 @@ label[for="Arbusto"] {
     height: 70px;
     flex-direction: column;
     position: absolute;
+    top: auto;
     left: 0%;
-    margin: 0px;
     bottom: 5%;
 }
 
 #btn-ajustes, #btn-ajustes img {
     display: flex;
-    width: 100%;
+    width: 90%;
     height: 100%;
     background: transparent;
     align-items: center;
@@ -792,7 +824,7 @@ label[for="Arbusto"] {
 #btn-textoAjustes {
     display: flex;  
     position: relative;
-    bottom: 30%;
+    bottom: 20%;
     border-radius: 10px;
     border: 2px solid black;
     background-color:rgba(3, 147, 230, 0.558);
