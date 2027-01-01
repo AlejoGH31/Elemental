@@ -43,6 +43,10 @@ const ventanaAjustes = document.getElementById("ventana-ajustes")
 const desenfoqueFondo = document.getElementById("fondo-ajustes")
 const layoutMascotas = document.getElementById("layout-mascotas")
 const infoPersonaje = document.getElementById("info-personaje")
+const sectionModoJuego = document.getElementById("elegir-modo")
+const botonSolo = document.getElementById("btn-solo")
+const botonMultijugador = document.getElementById("btn-multijugador")
+const regresarModo = document.getElementById("regresar-modo")
 
 const elementalMusica = new Audio("./music/elemental-musica.ogg")
 elementalMusica.loop = true
@@ -100,6 +104,7 @@ let enMapa = false // controla si el jugador esta en el mapa para el sistema de 
 let ultimoMovimiento = Date.now() // el ultimo movimiento del jugador es ahora
 let musicaSilenciada = false
 let sfxSilenciado = false
+let modoJuego = null // Guardará "solo" o "multijugador"
 
 const socket = io();
 
@@ -122,6 +127,7 @@ socket.on("jugadorAsignado", (data) => {
 })
 
 socket.on("estado", (jugadores) => {
+    if (modoJuego !== "multijugador") return
     personajesEnemigos = jugadores.map((jugador) => {
         if (jugador.id !== jugadorId && jugador.mascota) {
 
@@ -278,6 +284,7 @@ function iniciarJuego() {
         console.log("No se encontraron las mascotas en el DOM")
     }
 
+    sectionModoJuego.style.display = "none"
     sectionMenuPrincipal.style.display = "flex"
     sectionMascota.style.display = "none"
     sectionAtaque.style.display = "none"
@@ -288,12 +295,45 @@ function iniciarJuego() {
     pantallaTutorial.style.display = "none"
     ventanaAjustes.style.display = "none"
 
-    botonJugar.addEventListener("click", empezarJuego)
+    botonSolo.addEventListener("click", () => {
+        modoJuego = "solo"
+        empezarJuego()
+    })
+
+    botonMultijugador.addEventListener("click", () => {
+        modoJuego = "multijugador"
+        empezarJuego()
+    })
+
+    regresarModo.addEventListener("click", () => {
+        reproducirSFX(selectSFX)
+        sectionModoJuego.style.display = "none"
+        sectionMenuPrincipal.style.display = "flex"
+    })
+
+    botonJugar.addEventListener("click", mostrarModos)
     botonTutorial.addEventListener("click", mostrarTutorial)
     btnCreditos.addEventListener("click", mostrarCreditos)
     botonReiniciar.addEventListener("click", reiniciarJuego)
     botonAjustes.addEventListener("click", abrirAjustes)
     textoBotonAjustes.addEventListener("click", abrirAjustes)
+}
+
+function crearBot() {
+    const listaBots = [
+        new Personaje("Aquanut", "./assets/aquanut-juego.png", 3, "./assets/aquanut-cara.png", "bot"),
+        new Personaje("Drakon", "./assets/drakon-personaje.png", 3, "./assets/drakon-cara.png", "bot"),
+        new Personaje("Arbusto", "./assets/arbusto-personaje.png", 3, "./assets/arbusto-personaje.png", "bot")
+    ]
+    const bot = listaBots[aleatorio(0, listaBots.length - 1)]
+    bot.enCombate = false
+    personajesEnemigos = [bot] // Solo existe este bot en tu mapa
+}
+
+function mostrarModos() {
+    reproducirSFX(selectSFX)
+    sectionMenuPrincipal.style.display = "none"
+    sectionModoJuego.style.display = "flex"
 }
 
 document.querySelectorAll(".boton-cerrar").forEach((boton) => {
@@ -411,6 +451,7 @@ function empezarJuego() {
     if (!socket.connected) {
         socket.connect()
     }
+    sectionModoJuego.style.display = "none"
     sectionMenuPrincipal.style.display = "none"
     sectionMascota.style.display = "flex"
     pantallaCreditos.style.display = "none"
@@ -458,7 +499,16 @@ function seleccionarMascota() {
         guardarMascota = mascota3.id
     }
 
-    mascotaSeleccionada(guardarMascota)
+    if (modoJuego === "multijugador") {
+        mascotaSeleccionada(guardarMascota)
+    } else {
+        crearBot()
+    }
+
+    miPersonaje = obtenerObjetoMascota(guardarMascota)
+    const pos = obtenerPosicionSegura(miPersonaje.ancho, miPersonaje.alto)
+    miPersonaje.x = pos.x
+    miPersonaje.y = pos.y
     extraerAtaques(guardarMascota)
     iniciarMapa()
 
@@ -624,6 +674,15 @@ function seleccionarMascotaEnemigo(enemigo) {
 
 // envia los ataques de ambos jugadores al servidor y cada 50ms obtiene los ataques del enemigo
 function enviarAtaques() {
+    if (modoJuego !== "multijugador") {
+        const opciones = ["FUEGO", "AGUA", "HOJA"]
+        ataqueEnemigo = []
+        for (let i = 0; i < 5; i++) {
+            ataqueEnemigo.push(opciones[aleatorio(0, 2)])
+        }
+        combate()
+        return
+    }
     socket.emit("ataque", {
         enemigoId: enemigoId,
         ataque: ataqueDinamicoJugador
@@ -632,6 +691,34 @@ function enviarAtaques() {
     if (ataqueEnemigo.length === 5 && ataqueDinamicoJugador.length === 5) {
         combate()
     }
+}
+
+function obtenerPosicionSegura(ancho, alto, distanciaMinima = 120) {
+    let x,y
+    let intentos = 0
+
+    do {
+        x = aleatorio(0, mapaJuego.width - ancho)
+        y = aleatorio(0, mapaJuego.height - alto)
+        intentos++
+
+        // Revisa si queda demasiado cerca de algún enemigo o bot
+        const muyCerca = personajesEnemigos.some((enemigo) => {
+            if (!enemigo || enemigo.x === undefined || enemigo.y === undefined) return false
+            const distancia = Math.hypot(x - enemigo.x, y - enemigo.y)
+            return distancia < distanciaMinima
+        })
+
+        if (!muyCerca) {
+            console.log(`✅ Posición segura en intento #${intentos}:`, { x, y })
+            return { x, y }
+        } else {
+            console.log(`⚠️ Intento #${intentos} descartado (muy cerca de un rival)`)
+        }
+        } while (intentos < 50)
+
+        console.log("⛔ Llegó a 50 intentos, usando plan B:", { x, y })
+        return { x, y }
 }
 
 //obtiene los ataques de ambos jugadores, y si ambos seleccionaron 5 ataque se muestra el resultdado del combate
@@ -752,11 +839,22 @@ function reiniciarJuego() {
     miPersonaje.x = aleatorio(0, mapaJuego.width - miPersonaje.ancho)
     miPersonaje.y = aleatorio(0, mapaJuego.height - miPersonaje.alto)
 
+    if (modoJuego !== "multijugador") {
+        crearBot()
+    }
+
+    // 2. Busca una posición segura lejos del bot o de todos los jugadores reales
+    const pos = obtenerPosicionSegura(miPersonaje.ancho, miPersonaje.alto)
+    miPersonaje.x = pos.x
+    miPersonaje.y = pos.y
+
     // 5. Avisarle al servidor tu nueva posición y que ya estás libre
+    if (modoJuego === "multijugador") {
     socket.emit("volverAlMapa", {
         x: miPersonaje.x,
         y: miPersonaje.y
     })
+    }
 
     // 6. Volver a mostrar el mapa y reactivar el movimiento
     sectionAtaque.style.display = "none"
@@ -790,11 +888,13 @@ function pintarMascotaYJuego() {
     
     miPersonaje.pintarMascota()
 
-    socket.emit("mover", {
-    jugadorId: jugadorId,
-    x: miPersonaje.x,
-    y: miPersonaje.y
-    })
+    if (modoJuego === "multijugador") {
+        socket.emit("mover", {
+            jugadorId: jugadorId,
+            x: miPersonaje.x,
+            y: miPersonaje.y
+        })
+    }
 
     personajesEnemigos.forEach(function (enemigo) {
         if (enemigo != undefined) {
@@ -948,7 +1048,9 @@ function colisiones(enemigo) {
     console.log("Hubo colision");
 
     enemigoId = enemigo.id
-    socket.emit("iniciarCombate", { enemigoId: enemigoId })
+    if (modoJuego === "multijugador") {
+        socket.emit("iniciarCombate", { enemigoId: enemigoId })
+    }
     sectionCanvasJuego.style.display = "none"
     sectionAtaque.style.display = "flex"
     
